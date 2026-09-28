@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "iterations": 40,
+  "strategy": [
+    {
+      "seat": 0,
+      "card": "jack",
+      "history": [],
+      "first_action_probability": 0.762912001163404
+    },
+    {
+      "seat": 0,
+      "card": "jack",
+      "history": [
+        "check",
+        "bet"
+      ],
+      "first_action_probability": 0.9293514704473609
+    },
+    {
+      "seat": 0,
+      "card": "queen",
+      "history": [],
+      "first_action_probability": 0.6992119229119046
+    },
+    {
+      "seat": 0,
+      "card": "queen",
+      "history": [
+        "check",
+        "bet"
+      ],
+      "first_action_probability": 0.24645558437579543
+    },
+    {
+      "seat": 0,
+      "card": "king",
+      "history": [],
+      "first_action_probability": 0.13789995021696955
+    },
+    {
+      "seat": 0,
+      "card": "king",
+      "history": [
+        "check",
+        "bet"
+      ],
+      "first_action_probability": 0.011334363730036065
+    },
+    {
+      "seat": 1,
+      "card": "jack",
+      "history": [
+        "check"
+      ],
+      "first_action_probability": 0.6810646447087869
+    },
+    {
+      "seat": 1,
+      "card": "jack",
+      "history": [
+        "bet"
+      ],
+      "first_action_probability": 0.9617430286452398
+    },
+    {
+      "seat": 1,
+      "card": "queen",
+      "history": [
+        "check"
+      ],
+      "first_action_probability": 0.9159029027265988
+    },
+    {
+      "seat": 1,
+      "card": "queen",
+      "history": [
+        "bet"
+      ],
+      "first_action_probability": 0.6125249720146506
+    },
+    {
+      "seat": 1,
+      "card": "king",
+      "history": [
+        "check"
+      ],
+      "first_action_probability": 0.07218345629712423
+    },
+    {
+      "seat": 1,
+      "card": "king",
+      "history": [
+        "bet"
+      ],
+      "first_action_probability": 0.010752688172043012
+    }
+  ]
+}

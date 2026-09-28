@@ -1,0 +1,127 @@
+{
+  "settings": {
+    "games": [
+      "kuhn",
+      "leduc"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "iterations": 40,
+    "traversals_per_player": 50,
+    "value_steps": 100,
+    "policy_steps": 1000,
+    "batch_size": 128,
+    "reservoir_capacity": 100000
+  },
+  "runs": [
+    {
+      "game": "kuhn",
+      "seed": 42,
+      "deep_cfr_exploitability": 0.0731990476023249,
+      "sampled_average_exploitability": 0.06545567407113301,
+      "tabular_mccfr_exploitability": 0.021259213457704675,
+      "traversals_per_player": 2000,
+      "visited_information_sets": 12,
+      "strategy_sample_information_sets": 12,
+      "total_information_sets": 12,
+      "neural_training_seconds": 10.29204319929704,
+      "tabular_training_seconds": 0.14249700005166233,
+      "report": "results\\deep_cfr_benchmark\\kuhn\\seed42\\metrics.json"
+    },
+    {
+      "game": "kuhn",
+      "seed": 43,
+      "deep_cfr_exploitability": 0.03820888149097209,
+      "sampled_average_exploitability": 0.03844472834069414,
+      "tabular_mccfr_exploitability": 0.02071117996335557,
+      "traversals_per_player": 2000,
+      "visited_information_sets": 12,
+      "strategy_sample_information_sets": 12,
+      "total_information_sets": 12,
+      "neural_training_seconds": 10.22545759845525,
+      "tabular_training_seconds": 0.14246840006671846,
+      "report": "results\\deep_cfr_benchmark\\kuhn\\seed43\\metrics.json"
+    },
+    {
+      "game": "kuhn",
+      "seed": 44,
+      "deep_cfr_exploitability": 0.050641157414698754,
+      "sampled_average_exploitability": 0.054807072086530635,
+      "tabular_mccfr_exploitability": 0.01833352967708868,
+      "traversals_per_player": 2000,
+      "visited_information_sets": 12,
+      "strategy_sample_information_sets": 12,
+      "total_information_sets": 12,
+      "neural_training_seconds": 10.465828398242593,
+      "tabular_training_seconds": 0.2404972999356687,
+      "report": "results\\deep_cfr_benchmark\\kuhn\\seed44\\metrics.json"
+    },
+    {
+      "game": "leduc",
+      "seed": 42,
+      "deep_cfr_exploitability": 1.5144561649524466,
+      "sampled_average_exploitability": 1.5095964727048026,
+      "tabular_mccfr_exploitability": 0.7392301409893387,
+      "traversals_per_player": 2000,
+      "visited_information_sets": 936,
+      "strategy_sample_information_sets": 934,
+      "total_information_sets": 936,
+      "neural_training_seconds": 14.39146419800818,
+      "tabular_training_seconds": 1.945502599934116,
+      "report": "results\\deep_cfr_benchmark\\leduc\\seed42\\metrics.json"
+    },
+    {
+      "game": "leduc",
+      "seed": 43,
+      "deep_cfr_exploitability": 1.8881691178072804,
+      "sampled_average_exploitability": 1.8720549191857951,
+      "tabular_mccfr_exploitability": 0.7817009138681297,
+      "traversals_per_player": 2000,
+      "visited_information_sets": 936,
+      "strategy_sample_information_sets": 935,
+      "total_information_sets": 936,
+      "neural_training_seconds": 14.932523700408638,
+      "tabular_training_seconds": 1.9657067998778075,
+      "report": "results\\deep_cfr_benchmark\\leduc\\seed43\\metrics.json"
+    },
+    {
+      "game": "leduc",
+      "seed": 44,
+      "deep_cfr_exploitability": 1.683603227146903,
+      "sampled_average_exploitability": 1.6587915542784968,
+      "tabular_mccfr_exploitability": 0.8051697960602325,
+      "traversals_per_player": 2000,
+      "visited_information_sets": 936,
+      "strategy_sample_information_sets": 911,
+      "total_information_sets": 936,
+      "neural_training_seconds": 14.33453100034967,
+      "tabular_training_seconds": 2.1216292998287827,
+      "report": "results\\deep_cfr_benchmark\\leduc\\seed44\\metrics.json"
+    }
+  ],
+  "aggregate": [
+    {
+      "game": "kuhn",
+      "neural_mean": 0.054016362169331915,
+      "neural_sd": 0.017737585418449418,
+      "sampled_mean": 0.05290249149945259,
+      "sampled_sd": 0.013605821096967443,
+      "tabular_mean": 0.020101307699382974,
+      "tabular_sd": 0.0015552699218502769,
+      "paired_difference_mean": 0.03391505446994894
+    },
+    {
+      "game": "leduc",
+      "neural_mean": 1.69540950330221,
+      "neural_sd": 0.18713600375224787,
+      "sampled_mean": 1.6801476487230316,
+      "sampled_sd": 0.18217050648718236,
+      "tabular_mean": 0.7753669503059003,
+      "tabular_sd": 0.033423028715585466,
+      "paired_difference_mean": 0.9200425529963097
+    }
+  ]
+}

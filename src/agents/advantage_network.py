@@ -45,7 +45,7 @@ class AdvantageModel:
         self.updates = 0
 
     def learn(self, states: np.ndarray, masks: np.ndarray,
-              targets: np.ndarray) -> float:
+              targets: np.ndarray, weights: np.ndarray | None = None) -> float:
         if (states.ndim != 2 or states.shape[1] != self.encoding.STATE_SIZE or
                 masks.shape != targets.shape or
                 masks.shape != (len(states), self.encoding.ACTION_SIZE) or
@@ -57,8 +57,16 @@ class AdvantageModel:
         target_tensor = torch.as_tensor(targets, dtype=torch.float32)
         mask_tensor = torch.as_tensor(masks, dtype=torch.float32)
         # Normalize per decision so two- and three-action nodes weigh equally.
-        loss = (((predictions - target_tensor).square() * mask_tensor).sum(dim=1) /
-                mask_tensor.sum(dim=1)).mean()
+        per_sample = (((predictions - target_tensor).square() * mask_tensor).sum(dim=1) /
+                      mask_tensor.sum(dim=1))
+        if weights is not None:
+            if (weights.shape != (len(states),) or
+                    not np.isfinite(weights).all() or np.any(weights <= 0)):
+                raise ValueError("Invalid advantage weights")
+            weight_tensor = torch.as_tensor(weights, dtype=torch.float32)
+            loss = (per_sample * weight_tensor).sum() / weight_tensor.sum()
+        else:
+            loss = per_sample.mean()
         self.optimizer.zero_grad()
         loss.backward()
         nn.utils.clip_grad_norm_(self.network.parameters(), 10.0)

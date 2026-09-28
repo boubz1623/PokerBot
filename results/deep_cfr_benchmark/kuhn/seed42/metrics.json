@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "game": "kuhn",
+    "seed": 42,
+    "iterations": 40,
+    "traversals_per_player_per_iteration": 50,
+    "value_steps_per_player_per_iteration": 100,
+    "policy_steps": 1000,
+    "batch_size": 128,
+    "reservoir_capacity": 100000,
+    "averaging": "iteration-weighted sampled strategy memory",
+    "baseline": "vanilla tabular MCCFR at equal traversal count"
+  },
+  "deep_cfr": {
+    "exploitability": 0.0731990476023249,
+    "average_policy_checkpoint": "checkpoints\\deep_cfr_benchmark\\kuhn\\seed42\\average_policy.pt",
+    "advantage_checkpoints": [
+      "checkpoints\\deep_cfr_benchmark\\kuhn\\seed42\\advantage_seat0.pt",
+      "checkpoints\\deep_cfr_benchmark\\kuhn\\seed42\\advantage_seat1.pt"
+    ],
+    "traversals_per_player": 2000,
+    "decision_visits": 12276,
+    "visited_information_sets": 12,
+    "strategy_sample_information_sets": 12,
+    "total_information_sets": 12,
+    "advantage_samples_seen": {
+      "0": 2942,
+      "1": 2000
+    },
+    "strategy_samples_seen": 7334,
+    "traversal_seconds": 0.5673091998323798,
+    "value_fitting_seconds": 8.639609599485993,
+    "policy_fitting_seconds": 1.0851243999786675
+  },
+  "sampled_average": {
+    "exploitability": 0.06545567407113301,
+    "checkpoint": "checkpoints\\deep_cfr_benchmark\\kuhn\\seed42\\sampled_average.json",
+    "strategy_sample_information_sets": 12
+  },
+  "tabular_mccfr": {
+    "exploitability": 0.021259213457704675,
+    "checkpoint": "checkpoints\\deep_cfr_benchmark\\kuhn\\seed42\\tabular_mccfr.json",
+    "traversals_per_player": 2000,
+    "decision_visits": 12653,
+    "training_seconds": 0.14249700005166233
+  }
+}

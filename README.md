@@ -173,6 +173,7 @@ src/
   training/train_leduc_cfr.py     Full-tree Leduc CFR reference
   training/train_mccfr.py         External-sampling CFR and sample collection
   training/train_advantage_probe.py Offline neural sample check
+  training/train_deep_cfr.py      Online sampled neural CFR
   training/distill_cfr.py         Neural imitation wiring check
   training/train_nfsp.py          Neural fictitious self-play in Kuhn/Leduc
   evaluation/evaluate.py          Sampled and exact evaluation vs random
@@ -185,6 +186,7 @@ src/
   evaluation/leduc_benchmark.py   Five-seed Leduc NFSP comparison
   evaluation/mccfr_benchmark.py   Equal-update-time CFR comparison
   evaluation/mccfr_learning_curve.py Longer Leduc MCCFR run
+  evaluation/deep_cfr_benchmark.py Paired online neural/tabular comparison
   evaluation/random_vs_random.py   Simulation and JSON statistics
 tests/test_kuhn_environment.py     Environment and integration tests
 tests/test_dqn.py                  RL correctness and integration tests
@@ -198,6 +200,7 @@ tests/test_leduc.py                Leduc rules, hidden cards, and tree size
 tests/test_leduc_cfr.py            Leduc CFR information-set and learning checks
 tests/test_mccfr.py                Sampled CFR and policy compatibility tests
 tests/test_advantage_probe.py      Sample collection and neural probe tests
+tests/test_deep_cfr.py             Online traversal and benchmark checks
 results/                          Recorded simulation output
 checkpoints/                      PyTorch checkpoints (ignored by Git)
 notebooks/                        Reserved for future analysis
@@ -639,12 +642,58 @@ and [Leduc probe](results/leduc_advantage_probe_seed42/report.md). The Leduc
 model was fitted on 890 of 936 information sets; rare and unseen states cause
 larger individual policy errors than the exact exploitability gap suggests.
 
-The next algorithmic step is to let the learned advantage networks choose
-traversal strategies, then train the average-policy network online and
-compare against these fixed sampled and full-tree references. The sample
-collector follows the data flow in the
+The sample collector follows the data flow in the
 [Deep CFR paper](https://proceedings.mlr.press/v97/brown19b/brown19b.pdf);
 the balanced offline policy fit is a diagnostic choice for this small game.
+
+## Online Deep CFR
+
+`python -m src.training.train_deep_cfr --game kuhn` now runs the online loop.
+Two advantage networks choose current strategies through regret matching. In
+each iteration, external sampling collects action advantages for each player
+and current strategies at opponent nodes. Each player's advantage network is
+then retrained from scratch on its reservoir, using the sample's iteration as
+a weight. A separate neural average policy is fitted from the weighted
+strategy reservoir at the end. `--game leduc` uses the same algorithm.
+
+The run saves the average policy, both advantage models, and an equal-traversal
+tabular MCCFR control. Exact exploitability is computed for both policies.
+`python -m src.evaluation.deep_cfr_benchmark` repeats both games with seeds
+42–44 and writes a [paired report](results/deep_cfr_benchmark/report.md),
+JSON, and comparison plot. The default run uses 40 outer iterations with 50
+traversals per player per iteration. Neural fitting takes extra time, so this
+comparison matches **traversals**, not wall-clock time. The tabular control
+uses vanilla MCCFR, while the neural memories weight samples by iteration;
+the comparison measures practical performance at a fixed sampling budget,
+not a pure approximation-error difference. The saved models are usable for
+inference; exact training resumption would also require reservoir and RNG
+states, which are not checkpointed.
+
+At the default 2,000 traversals per player, the three-seed mean exact
+exploitability is **0.0540** for the neural average policy versus **0.0201**
+for tabular MCCFR in Kuhn, and **1.6954** versus **0.7754** in Leduc. The
+iteration-weighted average of Deep CFR's sampled strategy memory is **0.0529**
+in Kuhn and **1.6801** in Leduc, close to its neural policy. This points to
+the advantage-network-guided traversals as the main gap at this training
+budget, rather than final policy fitting. Leduc strategy samples cover
+911–935 of 936 information sets across the three seeds, and the exact
+evaluator includes the unseen states. These are early CPU-scale results,
+not evidence that online Deep CFR has caught tabular CFR in these small games.
+
+Training the advantage networks longer changes that result. Running
+`python -m src.evaluation.deep_cfr_benchmark --games leduc --value-steps 500 --output results/deep_cfr_benchmark_value500 --checkpoint-dir checkpoints/deep_cfr_benchmark_value500`
+at the same 2,000 traversals per player gives Leduc mean exploitability
+**0.6600 ± 0.0960**, compared with **0.7754 ± 0.0334** for tabular MCCFR;
+all three neural seeds are lower at this fixed traversal count. See the
+[500-step Leduc report](results/deep_cfr_benchmark_value500/report.md).
+This is much more computationally expensive: neural training takes about
+50–53 seconds per seed, versus about 2 seconds for tabular MCCFR. The
+existing full-tree Leduc CFR reference remains much stronger at **0.02785**
+exploitability after 2,000 iterations.
+The strategy reservoirs cover 887–898 of 936 information sets, so unseen
+states remain a material limitation. With 500 value steps, seed-42 Kuhn
+improves from 0.0732 to 0.0582 exploitability but remains above tabular
+MCCFR's 0.0213 at the same traversal count.
 
 References: [PyTorch DQN tutorial](https://docs.pytorch.org/tutorials/intermediate/reinforcement_q_learning)
 for the standard DQN components and

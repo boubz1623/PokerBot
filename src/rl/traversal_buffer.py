@@ -42,10 +42,14 @@ class TraversalReservoir:
             if index < self.capacity:
                 self.items[index] = stored
 
-    def sample(self, batch_size: int):
+    def sample(self, batch_size: int, *, with_iterations: bool = False):
         if not 1 <= batch_size <= len(self.items):
             raise ValueError("Invalid batch size")
         batch = self._rng.sample(self.items, batch_size)
-        return (np.stack([item.state for item in batch]),
-                np.stack([item.legal_mask for item in batch]),
-                np.stack([item.targets for item in batch]))
+        result = (np.stack([item.state for item in batch]),
+                  np.stack([item.legal_mask for item in batch]),
+                  np.stack([item.targets for item in batch]))
+        if with_iterations:
+            return (*result, np.asarray([item.iteration for item in batch],
+                                        dtype=np.float32))
+        return result

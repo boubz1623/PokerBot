@@ -40,6 +40,16 @@ class TraversalSample:
     targets: np.ndarray
 
 
+def make_traversal_sample(kind, game, iteration, observation, key, actions, values):
+    encoder = encoding if game == "kuhn" else leduc_encoding
+    targets = np.zeros(encoder.ACTION_SIZE, dtype=np.float32)
+    for action, value in zip(actions, values):
+        targets[int(action)] = value
+    return TraversalSample(kind, game, iteration, observation.player, key,
+                           encoder.encode(observation),
+                           encoder.legal_mask(observation), targets)
+
+
 class ExternalSamplingMCCFR:
     """Two-player tabular external-sampling MCCFR with frozen iteration policy."""
 
@@ -104,18 +114,12 @@ class ExternalSamplingMCCFR:
         policy = self.current_strategy()
         regret_delta = {}
         strategy_delta = {}
-        encoder = encoding if self.game == "kuhn" else leduc_encoding
 
         def emit(kind, observation, key, actions, values):
             if on_sample is None:
                 return
-            targets = np.zeros(encoder.ACTION_SIZE, dtype=np.float32)
-            for action, value in zip(actions, values):
-                targets[int(action)] = value
-            on_sample(TraversalSample(kind, self.game, self.iterations + 1,
-                                      observation.player, key,
-                                      encoder.encode(observation),
-                                      encoder.legal_mask(observation), targets))
+            on_sample(make_traversal_sample(kind, self.game, self.iterations + 1,
+                                            observation, key, actions, values))
 
         def add(delta, key, values):
             if key not in delta:

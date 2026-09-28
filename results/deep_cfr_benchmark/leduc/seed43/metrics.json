@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "game": "leduc",
+    "seed": 43,
+    "iterations": 40,
+    "traversals_per_player_per_iteration": 50,
+    "value_steps_per_player_per_iteration": 100,
+    "policy_steps": 1000,
+    "batch_size": 128,
+    "reservoir_capacity": 100000,
+    "averaging": "iteration-weighted sampled strategy memory",
+    "baseline": "vanilla tabular MCCFR at equal traversal count"
+  },
+  "deep_cfr": {
+    "exploitability": 1.8881691178072804,
+    "average_policy_checkpoint": "checkpoints\\deep_cfr_benchmark\\leduc\\seed43\\average_policy.pt",
+    "advantage_checkpoints": [
+      "checkpoints\\deep_cfr_benchmark\\leduc\\seed43\\advantage_seat0.pt",
+      "checkpoints\\deep_cfr_benchmark\\leduc\\seed43\\advantage_seat1.pt"
+    ],
+    "traversals_per_player": 2000,
+    "decision_visits": 49905,
+    "visited_information_sets": 936,
+    "strategy_sample_information_sets": 935,
+    "total_information_sets": 936,
+    "advantage_samples_seen": {
+      "0": 13692,
+      "1": 6825
+    },
+    "strategy_samples_seen": 29388,
+    "traversal_seconds": 4.6106054009869695,
+    "value_fitting_seconds": 9.172232799464837,
+    "policy_fitting_seconds": 1.1496854999568313
+  },
+  "sampled_average": {
+    "exploitability": 1.8720549191857951,
+    "checkpoint": "checkpoints\\deep_cfr_benchmark\\leduc\\seed43\\sampled_average.json",
+    "strategy_sample_information_sets": 935
+  },
+  "tabular_mccfr": {
+    "exploitability": 0.7817009138681297,
+    "checkpoint": "checkpoints\\deep_cfr_benchmark\\leduc\\seed43\\tabular_mccfr.json",
+    "traversals_per_player": 2000,
+    "decision_visits": 46077,
+    "training_seconds": 1.9657067998778075
+  }
+}
