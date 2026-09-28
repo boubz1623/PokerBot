@@ -1,0 +1,147 @@
+{
+  "settings": {
+    "algorithm_version": 2,
+    "game": "leduc",
+    "hands": 30000,
+    "seed": 43,
+    "eval_every": 10000,
+    "anticipatory": 0.1,
+    "batch_size": 64,
+    "warmup": 256,
+    "replay_capacity": 10000,
+    "reservoir_capacity": 20000,
+    "update_every": 4,
+    "initial_checkpoint": null,
+    "cfr_checkpoint": null,
+    "dqn": {
+      "hidden_size": 32,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "target_update_steps": 200,
+      "game": "leduc"
+    },
+    "policy": {
+      "hidden_size": 32,
+      "learning_rate": 0.001,
+      "game": "leduc"
+    }
+  },
+  "metrics": [
+    {
+      "hand": 0,
+      "policy_checkpoint": "checkpoints\\leduc_nfsp_seed43\\policy_0.pt",
+      "best_response_checkpoint": "checkpoints\\leduc_nfsp_seed43\\best_response_0.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            -0.07812502442134685,
+            0.07812495198514616
+          ],
+          "mean_reward": -3.621810034520889e-08
+        },
+        "worst_case_by_seat": [
+          -2.659722213612662,
+          -2.0874999821186067
+        ],
+        "exploitability": 2.373611097865634
+      },
+      "counts": {
+        "best_response_hands": 0,
+        "average_hands": 0,
+        "best_response_decisions": 0
+      },
+      "replay_size": 0,
+      "reservoir_size": 0,
+      "reservoir_seen": 0,
+      "dqn_loss": null,
+      "policy_loss": null
+    },
+    {
+      "hand": 10000,
+      "policy_checkpoint": "checkpoints\\leduc_nfsp_seed43\\policy_10000.pt",
+      "best_response_checkpoint": "checkpoints\\leduc_nfsp_seed43\\best_response_10000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.8933281869962858,
+            1.1432470580192795
+          ],
+          "mean_reward": 1.0182876225077826
+        },
+        "worst_case_by_seat": [
+          -2.14591375387465,
+          -1.8115008213182924
+        ],
+        "exploitability": 1.978707287596471
+      },
+      "counts": {
+        "best_response_hands": 1981,
+        "average_hands": 18019,
+        "best_response_decisions": 4964
+      },
+      "replay_size": 4964,
+      "reservoir_size": 4964,
+      "reservoir_seen": 4964,
+      "dqn_loss": 13.993094442661922,
+      "policy_loss": 0.612691532406192
+    },
+    {
+      "hand": 20000,
+      "policy_checkpoint": "checkpoints\\leduc_nfsp_seed43\\policy_20000.pt",
+      "best_response_checkpoint": "checkpoints\\leduc_nfsp_seed43\\best_response_20000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            1.1239687073822175,
+            1.4892186563621168
+          ],
+          "mean_reward": 1.306593681872167
+        },
+        "worst_case_by_seat": [
+          -1.6066447379080377,
+          -1.2921262614312876
+        ],
+        "exploitability": 1.4493854996696627
+      },
+      "counts": {
+        "best_response_hands": 1974,
+        "average_hands": 18026,
+        "best_response_decisions": 4833
+      },
+      "replay_size": 9797,
+      "reservoir_size": 9797,
+      "reservoir_seen": 9797,
+      "dqn_loss": 14.062932541847228,
+      "policy_loss": 0.5856000252008439
+    },
+    {
+      "hand": 30000,
+      "policy_checkpoint": "checkpoints\\leduc_nfsp_seed43\\policy_30000.pt",
+      "best_response_checkpoint": "checkpoints\\leduc_nfsp_seed43\\best_response_30000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            1.0439892429354312,
+            1.55462258686363
+          ],
+          "mean_reward": 1.2993059148995307
+        },
+        "worst_case_by_seat": [
+          -1.3041574113986567,
+          -1.1835986910908067
+        ],
+        "exploitability": 1.2438780512447316
+      },
+      "counts": {
+        "best_response_hands": 2009,
+        "average_hands": 17991,
+        "best_response_decisions": 4798
+      },
+      "replay_size": 10000,
+      "reservoir_size": 14595,
+      "reservoir_seen": 14595,
+      "dqn_loss": 13.291738500976562,
+      "policy_loss": 0.5201665014028549
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "settings": {
+    "initial_checkpoint": "checkpoints\\multi_seed\\seed_45\\dqn\\agent_30000.pt",
+    "episodes": 30000,
+    "seed": 46,
+    "snapshot_every": 5000,
+    "random_fraction_after_first_snapshot": 0.2,
+    "batch_size": 64,
+    "warmup": 256,
+    "capacity": 10000,
+    "epsilon_start": 0.3,
+    "epsilon_end": 0.05,
+    "epsilon_decay_episodes": 24000,
+    "dqn": {
+      "hidden_size": 32,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "target_update_steps": 200
+    },
+    "python": "3.13.2",
+    "torch": "2.14.0+cpu",
+    "numpy": "2.5.3"
+  },
+  "metrics": [
+    {
+      "episode": 0,
+      "epsilon": 0.3,
+      "training_mean_reward": null,
+      "mean_loss": null,
+      "opponent_hands": {
+        "random": 0,
+        "historical": 0
+      },
+      "pool_size_before_snapshot": 1,
+      "updates": 32146,
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      },
+      "exact_vs_initial": {
+        "by_seat": [
+          -0.16666666666666666,
+          0.16666666666666666
+        ],
+        "mean_reward": 0.0
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.5,
+          -0.3333333333333333
+        ],
+        "mean_worst_case": -0.41666666666666663,
+        "best_response_actions_by_opponent_seat": [
+          {
+            "jack:check": "check",
+            "jack:bet": "fold",
+            "queen:check": "check",
+            "queen:bet": "call",
+            "king:check": "check",
+            "king:bet": "call"
+          },
+          {
+            "jack:start": "check",
+            "jack:check-bet": "fold",
+            "queen:start": "check",
+            "queen:check-bet": "call",
+            "king:start": "check",
+            "king:check-bet": "call"
+          }
+        ]
+      }
+    },
+    {
+      "episode": 5000,
+      "epsilon": 0.24792708333333333,
+      "training_mean_reward": 0.0876,
+      "mean_loss": 0.38122083983554156,
+      "opponent_hands": {
+        "random": 0,
+        "historical": 5000
+      },
+      "pool_size_before_snapshot": 1,
+      "updates": 38955,
+      "exact_vs_random": {
+        "by_seat": [
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        "mean_reward": 0.16666666666666666
+      },
+      "exact_vs_initial": {
+        "by_seat": [
+          0.3333333333333333,
+          0.5
+        ],
+        "mean_reward": 0.41666666666666663
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.16666666666666666,
+        "best_response_actions_by_opponent_seat": [
+          {
+            "jack:check": "check",
+            "jack:bet": "fold",
+            "queen:check": "check",
+            "queen:bet": "fold",
+            "king:check": "bet",
+            "king:bet": "fold"
+          },
+          {
+            "jack:start": "check",
+            "jack:check-bet": "fold",
+            "queen:start": "check",
+            "queen:check-bet": "fold",
+            "king:start": "bet",
+            "king:check-bet": "fold"
+          }
+        ]
+      }
+    },
+    {
+      "episode": 10000,
+      "epsilon": 0.19584374999999998,
+      "training_mean_reward": 0.1154,
+      "mean_loss": 0.46355698656831673,
+      "opponent_hands": {
+        "random": 1010,
+        "historical": 3990
+      },
+      "pool_size_before_snapshot": 2,
+      "updates": 45057,
+      "exact_vs_random": {
+        "by_seat": [
+          0.16666666666666666,
+          0.25
+        ],
+        "mean_reward": 0.20833333333333331
+      },
+      "exact_vs_initial": {
+        "by_seat": [
+          0.3333333333333333,
+          0.5
+        ],
+        "mean_reward": 0.41666666666666663
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.16666666666666666,
+        "best_response_actions_by_opponent_seat": [
+          {
+            "jack:check": "check",
+            "jack:bet": "fold",
+            "queen:check": "check",
+            "queen:bet": "fold",
+            "king:check": "bet",
+            "king:bet": "fold"
+          },
+          {
+            "jack:start": "check",
+            "jack:check-bet": "fold",
+            "queen:start": "check",
+            "queen:check-bet": "fold",
+            "king:start": "bet",
+            "king:check-bet": "fold"
+          }
+        ]
+      }
+    },
+    {
+      "episode": 15000,
+      "epsilon": 0.14376041666666667,
+      "training_mean_reward": 0.115,
+      "mean_loss": 0.5587807153626458,
+      "opponent_hands": {
+        "random": 963,
+        "historical": 4037
+      },
+      "pool_size_before_snapshot": 3,
+      "updates": 50919,
+      "exact_vs_random": {
+        "by_seat": [
+          0.16666666666666666,
+          0.25
+        ],
+        "mean_reward": 0.20833333333333331
+      },
+      "exact_vs_initial": {
+        "by_seat": [
+          0.16666666666666666,
+          0.5
+        ],
+        "mean_reward": 0.3333333333333333
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.16666666666666666,
+        "best_response_actions_by_opponent_seat": [
+          {
+            "jack:check": "check",
+            "jack:bet": "fold",
+            "queen:check": "check",
+            "queen:bet": "fold",
+            "king:check": "bet",
+            "king:bet": "fold"
+          },
+          {
+            "jack:start": "check",
+            "jack:check-bet": "fold",
+            "queen:start": "check",
+            "queen:check-bet": "fold",
+            "king:start": "bet",
+            "king:check-bet": "fold"
+          }
+        ]
+      }
+    },
+    {
+      "episode": 20000,
+      "epsilon": 0.09167708333333333,
+      "training_mean_reward": 0.1382,
+      "mean_loss": 0.6281713252102689,
+      "opponent_hands": {
+        "random": 971,
+        "historical": 4029
+      },
+      "pool_size_before_snapshot": 4,
+      "updates": 56689,
+      "exact_vs_random": {
+        "by_seat": [
+          0.3333333333333333,
+          0.25
+        ],
+        "mean_reward": 0.29166666666666663
+      },
+      "exact_vs_initial": {
+        "by_seat": [
+          0.0,
+          0.5
+        ],
+        "mean_reward": 0.25
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.16666666666666666,
+        "best_response_actions_by_opponent_seat": [
+          {
+            "jack:check": "check",
+            "jack:bet": "fold",
+            "queen:check": "check",
+            "queen:bet": "fold",
+            "king:check": "check",
+            "king:bet": "call"
+          },
+          {
+            "jack:start": "check",
+            "jack:check-bet": "fold",
+            "queen:start": "check",
+            "queen:check-bet": "fold",
+            "king:start": "bet",
+            "king:check-bet": "fold"
+          }
+        ]
+      }
+    },
+    {
+      "episode": 25000,
+      "epsilon": 0.04999999999999999,
+      "training_mean_reward": 0.146,
+      "mean_loss": 0.6997260028730862,
+      "opponent_hands": {
+        "random": 1034,
+        "historical": 3966
+      },
+      "pool_size_before_snapshot": 5,
+      "updates": 62345,
+      "exact_vs_random": {
+        "by_seat": [
+          0.3333333333333333,
+          0.25
+        ],
+        "mean_reward": 0.29166666666666663
+      },
+      "exact_vs_initial": {
+        "by_seat": [
+          0.0,
+          0.5
+        ],
+        "mean_reward": 0.25
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.16666666666666666,
+        "best_response_actions_by_opponent_seat": [
+          {
+            "jack:check": "check",
+            "jack:bet": "fold",
+            "queen:check": "check",
+            "queen:bet": "fold",
+            "king:check": "check",
+            "king:bet": "call"
+          },
+          {
+            "jack:start": "check",
+            "jack:check-bet": "fold",
+            "queen:start": "check",
+            "queen:check-bet": "fold",
+            "king:start": "bet",
+            "king:check-bet": "fold"
+          }
+        ]
+      }
+    },
+    {
+      "episode": 30000,
+      "epsilon": 0.04999999999999999,
+      "training_mean_reward": 0.0866,
+      "mean_loss": 0.7151919060930327,
+      "opponent_hands": {
+        "random": 994,
+        "historical": 4006
+      },
+      "pool_size_before_snapshot": 6,
+      "updates": 67841,
+      "exact_vs_random": {
+        "by_seat": [
+          0.0,
+          0.25
+        ],
+        "mean_reward": 0.125
+      },
+      "exact_vs_initial": {
+        "by_seat": [
+          -0.16666666666666666,
+          0.5
+        ],
+        "mean_reward": 0.16666666666666669
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.3333333333333333,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.25,
+        "best_response_actions_by_opponent_seat": [
+          {
+            "jack:check": "bet",
+            "jack:bet": "fold",
+            "queen:check": "check",
+            "queen:bet": "fold",
+            "king:check": "check",
+            "king:bet": "fold"
+          },
+          {
+            "jack:start": "check",
+            "jack:check-bet": "fold",
+            "queen:start": "check",
+            "queen:check-bet": "fold",
+            "king:start": "bet",
+            "king:check-bet": "fold"
+          }
+        ]
+      }
+    }
+  ],
+  "tournament": {
+    "episodes": [
+      0,
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000
+    ],
+    "payoff_matrix": [
+      [
+        0.0,
+        -0.41666666666666663,
+        -0.41666666666666663,
+        -0.3333333333333333,
+        -0.25,
+        -0.25,
+        -0.16666666666666669
+      ],
+      [
+        0.41666666666666663,
+        0.0,
+        -0.08333333333333333,
+        -0.16666666666666666,
+        -0.08333333333333333,
+        -0.08333333333333333,
+        -0.16666666666666666
+      ],
+      [
+        0.41666666666666663,
+        0.08333333333333333,
+        0.0,
+        -0.08333333333333333,
+        -0.08333333333333333,
+        -0.08333333333333333,
+        -0.16666666666666666
+      ],
+      [
+        0.3333333333333333,
+        0.16666666666666666,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        -0.08333333333333333
+      ],
+      [
+        0.25,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        -0.08333333333333333
+      ],
+      [
+        0.25,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        -0.08333333333333333
+      ],
+      [
+        0.16666666666666669,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.0
+      ]
+    ],
+    "mean_vs_other_checkpoints": [
+      -0.3055555555555555,
+      -0.02777777777777778,
+      0.013888888888888886,
+      0.08333333333333333,
+      0.05555555555555555,
+      0.05555555555555555,
+      0.125
+    ]
+  },
+  "selected_checkpoint": {
+    "rule": "Highest seat-balanced worst-case payoff; break ties by payoff vs random, then vs initial, then earlier episode.",
+    "episode": 20000,
+    "checkpoint": "checkpoints\\multi_seed\\seed_45\\self_play\\agent_20000.pt",
+    "worst_case": -0.16666666666666666,
+    "vs_random": 0.29166666666666663,
+    "vs_initial": 0.25
+  }
+}

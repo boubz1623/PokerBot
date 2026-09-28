@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "kuhn_seconds": 2.0,
+    "leduc_seconds": 5.0,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "timing": "updates only; initialization, evaluation and I/O excluded"
+  },
+  "runs": [
+    {
+      "game": "kuhn",
+      "method": "full_tree_cfr",
+      "seed": null,
+      "budget_seconds": 2.0,
+      "training_seconds": 2.000009899958968,
+      "iterations": 30903,
+      "exploitability": 0.0013047038049846527,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\kuhn\\full_tree_cfr.json"
+    },
+    {
+      "game": "kuhn",
+      "method": "external_sampling_mccfr",
+      "seed": 42,
+      "budget_seconds": 2.0,
+      "training_seconds": 2.000040899962187,
+      "iterations": 25369,
+      "exploitability": 0.0064821976948764085,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\kuhn\\external_sampling_mccfr_seed42.json",
+      "decision_visits": 156490
+    },
+    {
+      "game": "kuhn",
+      "method": "external_sampling_mccfr",
+      "seed": 43,
+      "budget_seconds": 2.0,
+      "training_seconds": 2.000103799859062,
+      "iterations": 24432,
+      "exploitability": 0.007558380902547478,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\kuhn\\external_sampling_mccfr_seed43.json",
+      "decision_visits": 149707
+    },
+    {
+      "game": "kuhn",
+      "method": "external_sampling_mccfr",
+      "seed": 44,
+      "budget_seconds": 2.0,
+      "training_seconds": 2.0000398999545723,
+      "iterations": 26156,
+      "exploitability": 0.00275497822226416,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\kuhn\\external_sampling_mccfr_seed44.json",
+      "decision_visits": 163422
+    },
+    {
+      "game": "leduc",
+      "method": "full_tree_cfr",
+      "seed": null,
+      "budget_seconds": 5.0,
+      "training_seconds": 5.005723099922761,
+      "iterations": 359,
+      "exploitability": 0.07510595934235295,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\leduc\\full_tree_cfr.json"
+    },
+    {
+      "game": "leduc",
+      "method": "external_sampling_mccfr",
+      "seed": 42,
+      "budget_seconds": 5.0,
+      "training_seconds": 5.000391300069168,
+      "iterations": 3875,
+      "exploitability": 0.4756771711947486,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\leduc\\external_sampling_mccfr_seed42.json",
+      "decision_visits": 92592
+    },
+    {
+      "game": "leduc",
+      "method": "external_sampling_mccfr",
+      "seed": 43,
+      "budget_seconds": 5.0,
+      "training_seconds": 5.00031780009158,
+      "iterations": 3835,
+      "exploitability": 0.472695227964083,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\leduc\\external_sampling_mccfr_seed43.json",
+      "decision_visits": 89208
+    },
+    {
+      "game": "leduc",
+      "method": "external_sampling_mccfr",
+      "seed": 44,
+      "budget_seconds": 5.0,
+      "training_seconds": 5.0002458998933434,
+      "iterations": 3729,
+      "exploitability": 0.564228495271557,
+      "checkpoint": "checkpoints\\mccfr_benchmark\\leduc\\external_sampling_mccfr_seed44.json",
+      "decision_visits": 84357
+    }
+  ]
+}

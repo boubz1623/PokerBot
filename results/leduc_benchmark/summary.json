@@ -1,0 +1,187 @@
+{
+  "settings": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "hands": 30000,
+    "eval_every": 10000,
+    "cfr_checkpoint": "checkpoints\\leduc_cfr\\agent_2000.json"
+  },
+  "uniform_baseline": {
+    "vs_random": {
+      "by_seat": [
+        -0.07812499999999994,
+        0.07812499999999994
+      ],
+      "mean_reward": 0.0
+    },
+    "worst_case_by_seat": [
+      -2.659722222222222,
+      -2.0875
+    ],
+    "exploitability": 2.373611111111111
+  },
+  "cfr_reference": {
+    "checkpoint": "checkpoints\\leduc_cfr\\agent_2000.json",
+    "exploitability": 0.027854236520333454,
+    "vs_random": {
+      "by_seat": [
+        0.615248627261155,
+        0.9233887634772783
+      ],
+      "mean_reward": 0.7693186953692166
+    }
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "checkpoint": "checkpoints\\leduc_nfsp_seed42\\policy_30000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            1.063416391766057,
+            1.2837368503841644
+          ],
+          "mean_reward": 1.1735766210751106
+        },
+        "worst_case_by_seat": [
+          -1.773704168398186,
+          -1.4150686438329043
+        ],
+        "exploitability": 1.5943864061155453,
+        "vs_cfr": {
+          "by_seat": [
+            -0.772583682709469,
+            -0.2912243182338644
+          ],
+          "mean_reward": -0.5319040004716666
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "checkpoint": "checkpoints\\leduc_nfsp_seed43\\policy_30000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            1.0439892429354312,
+            1.55462258686363
+          ],
+          "mean_reward": 1.2993059148995307
+        },
+        "worst_case_by_seat": [
+          -1.3041574113986567,
+          -1.1835986910908067
+        ],
+        "exploitability": 1.2438780512447316,
+        "vs_cfr": {
+          "by_seat": [
+            -0.604970840180767,
+            -0.35510279260922295
+          ],
+          "mean_reward": -0.48003681639499496
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "checkpoint": "checkpoints\\leduc_nfsp_seed44\\policy_30000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            1.1195906805849838,
+            1.2174362937411547
+          ],
+          "mean_reward": 1.1685134871630694
+        },
+        "worst_case_by_seat": [
+          -1.4716431777852654,
+          -1.0222627588455802
+        ],
+        "exploitability": 1.2469529683154228,
+        "vs_cfr": {
+          "by_seat": [
+            -0.7014430903399322,
+            -0.2289988904692198
+          ],
+          "mean_reward": -0.46522099040457604
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "checkpoint": "checkpoints\\leduc_nfsp_seed45\\policy_30000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            1.283553259801523,
+            1.6023982848332294
+          ],
+          "mean_reward": 1.4429757723173762
+        },
+        "worst_case_by_seat": [
+          -1.9023279384447702,
+          -1.5637406257817277
+        ],
+        "exploitability": 1.733034282113249,
+        "vs_cfr": {
+          "by_seat": [
+            -1.000115339657805,
+            -0.3827833212171018
+          ],
+          "mean_reward": -0.6914493304374534
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "checkpoint": "checkpoints\\leduc_nfsp_seed46\\policy_30000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            1.1124262361598107,
+            1.3305111364256226
+          ],
+          "mean_reward": 1.2214686862927167
+        },
+        "worst_case_by_seat": [
+          -1.4261858970059766,
+          -1.0985081223508153
+        ],
+        "exploitability": 1.262347009678396,
+        "vs_cfr": {
+          "by_seat": [
+            -0.629210534654176,
+            -0.26821907901070385
+          ],
+          "mean_reward": -0.4487148068324399
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "vs_random": {
+      "mean": 1.2611680963495606,
+      "sd": 0.1143915540453994,
+      "minimum": 1.1685134871630694,
+      "maximum": 1.4429757723173762
+    },
+    "vs_cfr": {
+      "mean": -0.5234651889082262,
+      "sd": 0.09893926819629213,
+      "minimum": -0.6914493304374534,
+      "maximum": -0.4487148068324399
+    },
+    "exploitability": {
+      "mean": 1.416119743493469,
+      "sd": 0.23137873704643372,
+      "minimum": 1.2438780512447316,
+      "maximum": 1.733034282113249,
+      "improved_count": 5
+    }
+  }
+}

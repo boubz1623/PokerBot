@@ -1,0 +1,333 @@
+{
+  "settings": {
+    "algorithm_version": 2,
+    "hands": 30000,
+    "seed": 46,
+    "eval_every": 5000,
+    "anticipatory": 0.1,
+    "batch_size": 64,
+    "warmup": 256,
+    "replay_capacity": 10000,
+    "reservoir_capacity": 20000,
+    "update_every": 4,
+    "initial_checkpoint": "checkpoints\\multi_seed\\seed_46\\dqn\\agent_30000.pt",
+    "cfr_checkpoint": "checkpoints\\cfr\\agent_20000.json",
+    "dqn": {
+      "hidden_size": 32,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "target_update_steps": 200
+    },
+    "policy": {
+      "hidden_size": 32,
+      "learning_rate": 0.001
+    }
+  },
+  "metrics": [
+    {
+      "hand": 0,
+      "policy_checkpoint": "checkpoints\\nfsp_seed46\\policy_0.pt",
+      "best_response_checkpoint": "checkpoints\\nfsp_seed46\\best_response_0.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.125,
+            -0.125
+          ],
+          "mean_reward": 0.0
+        },
+        "vs_equilibrium": {
+          "by_seat": [
+            -0.16666666666666666,
+            -0.1111111111111111
+          ],
+          "mean_reward": -0.1388888888888889,
+          "fractions": [
+            "-1/6",
+            "-1/9"
+          ]
+        },
+        "vs_cfr": {
+          "by_seat": [
+            -0.1671703187845515,
+            -0.1237297989651477
+          ],
+          "mean_reward": -0.1454500588748496
+        },
+        "worst_case_by_seat": [
+          -0.4166666666666667,
+          -0.5
+        ],
+        "exploitability": 0.45833333333333337
+      },
+      "counts": {
+        "best_response_hands": 0,
+        "average_hands": 0,
+        "best_response_decisions": 0
+      },
+      "replay_size": 0,
+      "reservoir_size": 0,
+      "reservoir_seen": 0,
+      "dqn_loss": null,
+      "policy_loss": null
+    },
+    {
+      "hand": 5000,
+      "policy_checkpoint": "checkpoints\\nfsp_seed46\\policy_5000.pt",
+      "best_response_checkpoint": "checkpoints\\nfsp_seed46\\best_response_5000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.33119938091013507,
+            0.2706498062858979
+          ],
+          "mean_reward": 0.3009245935980165
+        },
+        "vs_equilibrium": {
+          "by_seat": [
+            -0.12635188879764234,
+            -0.0593429429249631
+          ],
+          "mean_reward": -0.09284741586130271
+        },
+        "vs_cfr": {
+          "by_seat": [
+            -0.12744994322392686,
+            -0.04807616534376534
+          ],
+          "mean_reward": -0.08776305428384609
+        },
+        "worst_case_by_seat": [
+          -0.29640094799687655,
+          -0.2925873783727487
+        ],
+        "exploitability": 0.2944941631848126
+      },
+      "counts": {
+        "best_response_hands": 977,
+        "average_hands": 9023,
+        "best_response_decisions": 1164
+      },
+      "replay_size": 1164,
+      "reservoir_size": 1164,
+      "reservoir_seen": 1164,
+      "dqn_loss": 1.1836848987148738,
+      "policy_loss": 0.4858212743060002
+    },
+    {
+      "hand": 10000,
+      "policy_checkpoint": "checkpoints\\nfsp_seed46\\policy_10000.pt",
+      "best_response_checkpoint": "checkpoints\\nfsp_seed46\\best_response_10000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.22273038938296727,
+            0.20494633230070272
+          ],
+          "mean_reward": 0.213838360841835
+        },
+        "vs_equilibrium": {
+          "by_seat": [
+            -0.11483512391030369,
+            -0.027617701432771154
+          ],
+          "mean_reward": -0.07122641267153743
+        },
+        "vs_cfr": {
+          "by_seat": [
+            -0.1155904376904956,
+            -0.023642099283069158
+          ],
+          "mean_reward": -0.06961626848678237
+        },
+        "worst_case_by_seat": [
+          -0.22871804585505484,
+          -0.10568084195256233
+        ],
+        "exploitability": 0.1671994439038086
+      },
+      "counts": {
+        "best_response_hands": 981,
+        "average_hands": 9019,
+        "best_response_decisions": 1262
+      },
+      "replay_size": 2426,
+      "reservoir_size": 2426,
+      "reservoir_seen": 2426,
+      "dqn_loss": 0.8913112216472626,
+      "policy_loss": 0.5203226756811142
+    },
+    {
+      "hand": 15000,
+      "policy_checkpoint": "checkpoints\\nfsp_seed46\\policy_15000.pt",
+      "best_response_checkpoint": "checkpoints\\nfsp_seed46\\best_response_15000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.2343408942453753,
+            0.19466186066468558
+          ],
+          "mean_reward": 0.21450137745503042
+        },
+        "vs_equilibrium": {
+          "by_seat": [
+            -0.11806177487309354,
+            -0.016231847720013726
+          ],
+          "mean_reward": -0.06714681129655363
+        },
+        "vs_cfr": {
+          "by_seat": [
+            -0.11873389398312803,
+            -0.014771203059260716
+          ],
+          "mean_reward": -0.06675254852119437
+        },
+        "worst_case_by_seat": [
+          -0.21923442865434106,
+          -0.09678987041115761
+        ],
+        "exploitability": 0.15801214953274934
+      },
+      "counts": {
+        "best_response_hands": 993,
+        "average_hands": 9007,
+        "best_response_decisions": 1209
+      },
+      "replay_size": 3635,
+      "reservoir_size": 3635,
+      "reservoir_seen": 3635,
+      "dqn_loss": 0.8142700659751893,
+      "policy_loss": 0.5026414291620255
+    },
+    {
+      "hand": 20000,
+      "policy_checkpoint": "checkpoints\\nfsp_seed46\\policy_20000.pt",
+      "best_response_checkpoint": "checkpoints\\nfsp_seed46\\best_response_20000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.2393034571056667,
+            0.1827843151986599
+          ],
+          "mean_reward": 0.2110438861521633
+        },
+        "vs_equilibrium": {
+          "by_seat": [
+            -0.12234052227651945,
+            -0.006081887003448277
+          ],
+          "mean_reward": -0.06421120463998387
+        },
+        "vs_cfr": {
+          "by_seat": [
+            -0.12288763810842211,
+            -0.004433555311133566
+          ],
+          "mean_reward": -0.06366059670977783
+        },
+        "worst_case_by_seat": [
+          -0.20507646934769289,
+          -0.09953625996907553
+        ],
+        "exploitability": 0.1523063646583842
+      },
+      "counts": {
+        "best_response_hands": 1004,
+        "average_hands": 8996,
+        "best_response_decisions": 1186
+      },
+      "replay_size": 4821,
+      "reservoir_size": 4821,
+      "reservoir_seen": 4821,
+      "dqn_loss": 0.7727593524217605,
+      "policy_loss": 0.4716759277105331
+    },
+    {
+      "hand": 25000,
+      "policy_checkpoint": "checkpoints\\nfsp_seed46\\policy_25000.pt",
+      "best_response_checkpoint": "checkpoints\\nfsp_seed46\\best_response_25000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.22230758731186168,
+            0.19253523213167986
+          ],
+          "mean_reward": 0.20742140972177078
+        },
+        "vs_equilibrium": {
+          "by_seat": [
+            -0.11780943877262533,
+            0.002253039636545711
+          ],
+          "mean_reward": -0.057778199568039805
+        },
+        "vs_cfr": {
+          "by_seat": [
+            -0.11828327404593116,
+            0.0031947491215388608
+          ],
+          "mean_reward": -0.05754426246219615
+        },
+        "worst_case_by_seat": [
+          -0.18879781070612922,
+          -0.10531668985883395
+        ],
+        "exploitability": 0.1470572502824816
+      },
+      "counts": {
+        "best_response_hands": 990,
+        "average_hands": 9010,
+        "best_response_decisions": 1142
+      },
+      "replay_size": 5963,
+      "reservoir_size": 5963,
+      "reservoir_seen": 5963,
+      "dqn_loss": 0.7595143083572388,
+      "policy_loss": 0.4600715951681137
+    },
+    {
+      "hand": 30000,
+      "policy_checkpoint": "checkpoints\\nfsp_seed46\\policy_30000.pt",
+      "best_response_checkpoint": "checkpoints\\nfsp_seed46\\best_response_30000.pt",
+      "evaluation": {
+        "vs_random": {
+          "by_seat": [
+            0.20813412227080486,
+            0.20571283747752506
+          ],
+          "mean_reward": 0.20692347987416496
+        },
+        "vs_equilibrium": {
+          "by_seat": [
+            -0.10523051998888554,
+            0.014650661084387038
+          ],
+          "mean_reward": -0.04528992945224925
+        },
+        "vs_cfr": {
+          "by_seat": [
+            -0.10556794142367754,
+            0.014180749722785133
+          ],
+          "mean_reward": -0.045693595850446196
+        },
+        "worst_case_by_seat": [
+          -0.15445719060059898,
+          -0.12403512870272002
+        ],
+        "exploitability": 0.13924615965165948
+      },
+      "counts": {
+        "best_response_hands": 997,
+        "average_hands": 9003,
+        "best_response_decisions": 1188
+      },
+      "replay_size": 7151,
+      "reservoir_size": 7151,
+      "reservoir_seen": 7151,
+      "dqn_loss": 0.738578544139862,
+      "policy_loss": 0.4490924571990967
+    }
+  ]
+}

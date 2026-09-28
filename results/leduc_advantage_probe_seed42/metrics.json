@@ -1,0 +1,53 @@
+{
+  "settings": {
+    "game": "leduc",
+    "iterations": 20000,
+    "steps": 1500,
+    "batch_size": 128,
+    "reservoir_capacity": 100000,
+    "seed": 42,
+    "validation": "every tenth MCCFR iteration",
+    "strategy_fit": "uniform over infosets, reservoir targets averaged per infoset"
+  },
+  "traversal_seconds": 55.00542750000022,
+  "fitting_seconds": 7.859447200084105,
+  "decision_visits": 471234,
+  "tabular_average": {
+    "exploitability": 0.16885047697682284,
+    "checkpoint": "checkpoints\\leduc_advantage_probe_seed42\\tabular_average.json"
+  },
+  "neural_average": {
+    "exploitability": 0.17941874935316526,
+    "mean_action_probability_error": 0.037753818591957505,
+    "max_action_probability_error": 0.6662549773852031,
+    "evaluated_information_sets": 936,
+    "unvisited_tabular_information_sets": 31,
+    "train_samples_seen": 256416,
+    "train_samples_stored": 100000,
+    "fit_information_sets": 890,
+    "validation_samples": 10000,
+    "final_batch_cross_entropy": 0.3124910593032837,
+    "validation_cross_entropy": 0.36453765630722046,
+    "checkpoint": "checkpoints\\leduc_advantage_probe_seed42\\average_policy.pt"
+  },
+  "advantage_models": {
+    "0": {
+      "train_samples_seen": 111756,
+      "train_samples_stored": 100000,
+      "validation_samples": 10000,
+      "final_batch_mse": 11.821852684020996,
+      "validation_mse": 9.499441146850586,
+      "validation_zero_predictor_mse": 14.98563289642334,
+      "checkpoint": "checkpoints\\leduc_advantage_probe_seed42\\advantage_seat0.pt"
+    },
+    "1": {
+      "train_samples_seen": 55289,
+      "train_samples_stored": 55289,
+      "validation_samples": 6210,
+      "final_batch_mse": 8.961943626403809,
+      "validation_mse": 8.835731506347656,
+      "validation_zero_predictor_mse": 12.103265762329102,
+      "checkpoint": "checkpoints\\leduc_advantage_probe_seed42\\advantage_seat1.pt"
+    }
+  }
+}

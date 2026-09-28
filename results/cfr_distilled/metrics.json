@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "cfr_checkpoint": "checkpoints\\cfr\\agent_20000.json",
+    "steps": 2000,
+    "seed": 42,
+    "checkpoint": "checkpoints\\cfr_distilled\\policy.pt"
+  },
+  "final_loss": 0.26134583353996277,
+  "maximum_action_probability_error": 0.00041168928146362305,
+  "mean_action_probability_error": 0.0001016614714899331,
+  "exploitability": 0.0015654815300517287,
+  "vs_cfr": {
+    "by_seat": [
+      -0.05553657876016287,
+      0.05552338400349498
+    ],
+    "mean_reward": -6.597378333948991e-06
+  }
+}

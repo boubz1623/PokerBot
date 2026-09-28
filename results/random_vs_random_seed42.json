@@ -1,0 +1,48 @@
+{
+  "games": 100000,
+  "seed": 42,
+  "average_net_chips": [
+    0.12651,
+    -0.12651
+  ],
+  "player_0_approx_95_percent_ci": [
+    0.11751215617497096,
+    0.13550784382502906
+  ],
+  "exact_random_policy_expected_net_chips": [
+    0.125,
+    -0.125
+  ],
+  "wins": [
+    56275,
+    43725
+  ],
+  "losses": [
+    43725,
+    56275
+  ],
+  "action_counts_by_seat": [
+    {
+      "check": 49870,
+      "call": 12479,
+      "bet": 50130,
+      "fold": 12444
+    },
+    {
+      "bet": 24923,
+      "check": 24947,
+      "fold": 25160,
+      "call": 24970
+    }
+  ],
+  "terminal_history_counts": {
+    "bet-call": 24970,
+    "bet-fold": 25160,
+    "check-bet-call": 12479,
+    "check-bet-fold": 12444,
+    "check-check": 24947
+  },
+  "average_actions_per_hand": 2.24923,
+  "max_actions_per_hand": 3,
+  "zero_sum_checks_passed": 100000
+}

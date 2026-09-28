@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "iterations": 2000,
+    "eval_every": 500
+  },
+  "metrics": [
+    {
+      "iterations": 0,
+      "information_sets": 936,
+      "checkpoint": "checkpoints\\leduc_cfr\\agent_0.json",
+      "exploitability": 2.373611111111111,
+      "worst_case_by_seat": [
+        -2.659722222222222,
+        -2.0875
+      ],
+      "vs_random": {
+        "by_seat": [
+          -0.07812499999999994,
+          0.07812499999999994
+        ],
+        "mean_reward": 0.0
+      }
+    },
+    {
+      "iterations": 500,
+      "information_sets": 936,
+      "checkpoint": "checkpoints\\leduc_cfr\\agent_500.json",
+      "exploitability": 0.05583653035694437,
+      "worst_case_by_seat": [
+        -0.1504060739093114,
+        0.03873301319542266
+      ],
+      "vs_random": {
+        "by_seat": [
+          0.6559271925145679,
+          0.8985657026040511
+        ],
+        "mean_reward": 0.7772464475593095
+      }
+    },
+    {
+      "iterations": 1000,
+      "information_sets": 936,
+      "checkpoint": "checkpoints\\leduc_cfr\\agent_1000.json",
+      "exploitability": 0.03981332693697562,
+      "worst_case_by_seat": [
+        -0.12573828816367344,
+        0.0461116342897222
+      ],
+      "vs_random": {
+        "by_seat": [
+          0.6062598766303015,
+          0.8872862396280505
+        ],
+        "mean_reward": 0.746773058129176
+      }
+    },
+    {
+      "iterations": 1500,
+      "information_sets": 936,
+      "checkpoint": "checkpoints\\leduc_cfr\\agent_1500.json",
+      "exploitability": 0.029506313747021715,
+      "worst_case_by_seat": [
+        -0.11741288660886684,
+        0.05840025911482341
+      ],
+      "vs_random": {
+        "by_seat": [
+          0.6107069581756647,
+          0.9011035124934542
+        ],
+        "mean_reward": 0.7559052353345594
+      }
+    },
+    {
+      "iterations": 2000,
+      "information_sets": 936,
+      "checkpoint": "checkpoints\\leduc_cfr\\agent_2000.json",
+      "exploitability": 0.027854236520333454,
+      "worst_case_by_seat": [
+        -0.11961859856268173,
+        0.06391012552201482
+      ],
+      "vs_random": {
+        "by_seat": [
+          0.615248627261155,
+          0.9233887634772783
+        ],
+        "mean_reward": 0.7693186953692166
+      }
+    }
+  ]
+}

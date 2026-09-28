@@ -1,0 +1,53 @@
+{
+  "settings": {
+    "game": "kuhn",
+    "iterations": 10000,
+    "steps": 1000,
+    "batch_size": 128,
+    "reservoir_capacity": 100000,
+    "seed": 42,
+    "validation": "every tenth MCCFR iteration",
+    "strategy_fit": "uniform over infosets, reservoir targets averaged per infoset"
+  },
+  "traversal_seconds": 3.4122772999107838,
+  "fitting_seconds": 3.8644181999843568,
+  "decision_visits": 62080,
+  "tabular_average": {
+    "exploitability": 0.006292927247270621,
+    "checkpoint": "checkpoints\\kuhn_advantage_probe_seed42\\tabular_average.json"
+  },
+  "neural_average": {
+    "exploitability": 0.007501855779202021,
+    "mean_action_probability_error": 0.000779136923998364,
+    "max_action_probability_error": 0.005335766287571153,
+    "evaluated_information_sets": 12,
+    "unvisited_tabular_information_sets": 0,
+    "train_samples_seen": 33736,
+    "train_samples_stored": 33736,
+    "fit_information_sets": 12,
+    "validation_samples": 3748,
+    "final_batch_cross_entropy": 0.26728078722953796,
+    "validation_cross_entropy": 0.28912681341171265,
+    "checkpoint": "checkpoints\\kuhn_advantage_probe_seed42\\average_policy.pt"
+  },
+  "advantage_models": {
+    "0": {
+      "train_samples_seen": 13126,
+      "train_samples_stored": 13126,
+      "validation_samples": 1470,
+      "final_batch_mse": 0.6156185269355774,
+      "validation_mse": 0.4851617217063904,
+      "validation_zero_predictor_mse": 0.7603037357330322,
+      "checkpoint": "checkpoints\\kuhn_advantage_probe_seed42\\advantage_seat0.pt"
+    },
+    "1": {
+      "train_samples_seen": 9000,
+      "train_samples_stored": 9000,
+      "validation_samples": 1000,
+      "final_batch_mse": 0.529229462146759,
+      "validation_mse": 0.4597557485103607,
+      "validation_zero_predictor_mse": 0.6409383416175842,
+      "checkpoint": "checkpoints\\kuhn_advantage_probe_seed42\\advantage_seat1.pt"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "settings": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "milestones": [
+      0,
+      1000,
+      5000,
+      10000,
+      20000
+    ],
+    "timing": "MCCFR updates only; exact evaluation and I/O excluded"
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "iterations": 0,
+      "training_seconds": 4.00003045797348e-07,
+      "decision_visits": 0,
+      "exploitability": 2.373611111111111,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed42_agent_0.json"
+    },
+    {
+      "seed": 42,
+      "iterations": 1000,
+      "training_seconds": 1.3369299001060426,
+      "decision_visits": 22369,
+      "exploitability": 1.1492154655688087,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed42_agent_1000.json"
+    },
+    {
+      "seed": 42,
+      "iterations": 5000,
+      "training_seconds": 6.793717900058255,
+      "decision_visits": 120218,
+      "exploitability": 0.4147847274591171,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed42_agent_5000.json"
+    },
+    {
+      "seed": 42,
+      "iterations": 10000,
+      "training_seconds": 13.58380340016447,
+      "decision_visits": 231952,
+      "exploitability": 0.2785213589109651,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed42_agent_10000.json"
+    },
+    {
+      "seed": 42,
+      "iterations": 20000,
+      "training_seconds": 27.19054670026526,
+      "decision_visits": 471234,
+      "exploitability": 0.16885047697682284,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed42_agent_20000.json"
+    },
+    {
+      "seed": 43,
+      "iterations": 0,
+      "training_seconds": 4.00003045797348e-07,
+      "decision_visits": 0,
+      "exploitability": 2.373611111111111,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed43_agent_0.json"
+    },
+    {
+      "seed": 43,
+      "iterations": 1000,
+      "training_seconds": 1.458929100073874,
+      "decision_visits": 22718,
+      "exploitability": 1.2186240724544695,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed43_agent_1000.json"
+    },
+    {
+      "seed": 43,
+      "iterations": 5000,
+      "training_seconds": 7.16125400015153,
+      "decision_visits": 116644,
+      "exploitability": 0.3840465137896476,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed43_agent_5000.json"
+    },
+    {
+      "seed": 43,
+      "iterations": 10000,
+      "training_seconds": 14.194745800225064,
+      "decision_visits": 233499,
+      "exploitability": 0.25737786683227126,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed43_agent_10000.json"
+    },
+    {
+      "seed": 43,
+      "iterations": 20000,
+      "training_seconds": 28.246510800207034,
+      "decision_visits": 459553,
+      "exploitability": 0.1720150387912093,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed43_agent_20000.json"
+    },
+    {
+      "seed": 44,
+      "iterations": 0,
+      "training_seconds": 2.00001522898674e-07,
+      "decision_visits": 0,
+      "exploitability": 2.373611111111111,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed44_agent_0.json"
+    },
+    {
+      "seed": 44,
+      "iterations": 1000,
+      "training_seconds": 1.490983400028199,
+      "decision_visits": 22501,
+      "exploitability": 1.1718128286549385,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed44_agent_1000.json"
+    },
+    {
+      "seed": 44,
+      "iterations": 5000,
+      "training_seconds": 6.927570800064132,
+      "decision_visits": 114039,
+      "exploitability": 0.4705747721505007,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed44_agent_5000.json"
+    },
+    {
+      "seed": 44,
+      "iterations": 10000,
+      "training_seconds": 13.858787199947983,
+      "decision_visits": 230674,
+      "exploitability": 0.2830411143056631,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed44_agent_10000.json"
+    },
+    {
+      "seed": 44,
+      "iterations": 20000,
+      "training_seconds": 28.532551399897784,
+      "decision_visits": 462016,
+      "exploitability": 0.16714781422561042,
+      "checkpoint": "checkpoints\\leduc_mccfr_curve\\seed44_agent_20000.json"
+    }
+  ],
+  "aggregate": [
+    {
+      "iterations": 0,
+      "mean": 2.373611111111111,
+      "sd": 0.0
+    },
+    {
+      "iterations": 1000,
+      "mean": 1.1798841222260723,
+      "sd": 0.035401243090965276
+    },
+    {
+      "iterations": 5000,
+      "mean": 0.42313533779975515,
+      "sd": 0.04386438639188418
+    },
+    {
+      "iterations": 10000,
+      "mean": 0.2729801133496331,
+      "sd": 0.0136996211443373
+    },
+    {
+      "iterations": 20000,
+      "mean": 0.16933777666454752,
+      "sd": 0.002469932080490215
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "settings": {
+    "episodes": 30000,
+    "seed": 44,
+    "eval_every": 5000,
+    "eval_games_per_seat": 5000,
+    "batch_size": 64,
+    "warmup": 256,
+    "capacity": 10000,
+    "epsilon_decay_episodes": 24000,
+    "dqn": {
+      "hidden_size": 32,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "target_update_steps": 200
+    },
+    "python": "3.13.2",
+    "torch": "2.14.0+cpu",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2"
+  },
+  "metrics": [
+    {
+      "episode": 0,
+      "epsilon": 1.0,
+      "training_mean_reward": null,
+      "mean_loss": null,
+      "updates": 0,
+      "evaluation": {
+        "seed": 100044,
+        "games": 10000,
+        "by_seat": [
+          {
+            "seat": 0,
+            "games": 5000,
+            "mean_reward": 0.5268,
+            "standard_error": 0.021022481798022557,
+            "ci95": [
+              0.48559593567587583,
+              0.5680040643241242
+            ],
+            "wins": 3789,
+            "losses": 1211,
+            "action_counts": {
+              "bet": 5000
+            },
+            "action_frequencies": {
+              "bet": 1.0
+            }
+          },
+          {
+            "seat": 1,
+            "games": 5000,
+            "mean_reward": -0.2626,
+            "standard_error": 0.018321445987601943,
+            "ci95": [
+              -0.2985100341356998,
+              -0.22668996586430018
+            ],
+            "wins": 1834,
+            "losses": 3166,
+            "action_counts": {
+              "bet": 2447,
+              "fold": 2553
+            },
+            "action_frequencies": {
+              "bet": 0.4894,
+              "fold": 0.5106
+            }
+          }
+        ],
+        "mean_reward": 0.13210000000000002,
+        "ci95": [
+          0.104771875894723,
+          0.15942812410527704
+        ],
+        "random_policy_baseline": 0.0
+      },
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          -0.25
+        ],
+        "mean_reward": 0.125
+      }
+    },
+    {
+      "episode": 5000,
+      "epsilon": 0.8021229166666667,
+      "training_mean_reward": 0.065,
+      "mean_loss": 0.8651654790202732,
+      "updates": 5334,
+      "evaluation": {
+        "seed": 105044,
+        "games": 10000,
+        "by_seat": [
+          {
+            "seat": 0,
+            "games": 5000,
+            "mean_reward": 0.534,
+            "standard_error": 0.0209058893913234,
+            "ci95": [
+              0.49302445679300616,
+              0.5749755432069938
+            ],
+            "wins": 3805,
+            "losses": 1195,
+            "action_counts": {
+              "bet": 5000
+            },
+            "action_frequencies": {
+              "bet": 1.0
+            }
+          },
+          {
+            "seat": 1,
+            "games": 5000,
+            "mean_reward": 0.4382,
+            "standard_error": 0.02258446730903181,
+            "ci95": [
+              0.3939344440742976,
+              0.48246555592570234
+            ],
+            "wins": 3149,
+            "losses": 1851,
+            "action_counts": {
+              "call": 1674,
+              "bet": 2480,
+              "fold": 846
+            },
+            "action_frequencies": {
+              "call": 0.3348,
+              "bet": 0.496,
+              "fold": 0.1692
+            }
+          }
+        ],
+        "mean_reward": 0.4861,
+        "ci95": [
+          0.45594028107508416,
+          0.5162597189249158
+        ],
+        "random_policy_baseline": 0.0
+      },
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      }
+    },
+    {
+      "episode": 10000,
+      "epsilon": 0.6042062500000001,
+      "training_mean_reward": 0.154,
+      "mean_loss": 0.928026021354577,
+      "updates": 10807,
+      "evaluation": {
+        "seed": 110044,
+        "games": 10000,
+        "by_seat": [
+          {
+            "seat": 0,
+            "games": 5000,
+            "mean_reward": 0.533,
+            "standard_error": 0.02103403637291776,
+            "ci95": [
+              0.4917732887090812,
+              0.5742267112909188
+            ],
+            "wins": 3793,
+            "losses": 1207,
+            "action_counts": {
+              "bet": 5000
+            },
+            "action_frequencies": {
+              "bet": 1.0
+            }
+          },
+          {
+            "seat": 1,
+            "games": 5000,
+            "mean_reward": 0.4374,
+            "standard_error": 0.02279912735263366,
+            "ci95": [
+              0.39271371038883807,
+              0.48208628961116196
+            ],
+            "wins": 3139,
+            "losses": 1861,
+            "action_counts": {
+              "call": 1686,
+              "bet": 2490,
+              "fold": 824
+            },
+            "action_frequencies": {
+              "call": 0.3372,
+              "bet": 0.498,
+              "fold": 0.1648
+            }
+          }
+        ],
+        "mean_reward": 0.4852,
+        "ci95": [
+          0.45480055015679804,
+          0.515599449843202
+        ],
+        "random_policy_baseline": 0.0
+      },
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      }
+    },
+    {
+      "episode": 15000,
+      "epsilon": 0.4062895833333334,
+      "training_mean_reward": 0.254,
+      "mean_loss": 1.042204482043796,
+      "updates": 16185,
+      "evaluation": {
+        "seed": 115044,
+        "games": 10000,
+        "by_seat": [
+          {
+            "seat": 0,
+            "games": 5000,
+            "mean_reward": 0.49,
+            "standard_error": 0.02131269213800157,
+            "ci95": [
+              0.4482271234095169,
+              0.5317728765904831
+            ],
+            "wins": 3733,
+            "losses": 1267,
+            "action_counts": {
+              "bet": 5000
+            },
+            "action_frequencies": {
+              "bet": 1.0
+            }
+          },
+          {
+            "seat": 1,
+            "games": 5000,
+            "mean_reward": 0.414,
+            "standard_error": 0.022757512624981123,
+            "ci95": [
+              0.36939527525503696,
+              0.458604724744963
+            ],
+            "wins": 3118,
+            "losses": 1882,
+            "action_counts": {
+              "fold": 832,
+              "call": 1666,
+              "bet": 2502
+            },
+            "action_frequencies": {
+              "fold": 0.1664,
+              "call": 0.3332,
+              "bet": 0.5004
+            }
+          }
+        ],
+        "mean_reward": 0.45199999999999996,
+        "ci95": [
+          0.42144449849774324,
+          0.4825555015022567
+        ],
+        "random_policy_baseline": 0.0
+      },
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      }
+    },
+    {
+      "episode": 20000,
+      "epsilon": 0.20837291666666669,
+      "training_mean_reward": 0.3438,
+      "mean_loss": 1.1554850585715328,
+      "updates": 21512,
+      "evaluation": {
+        "seed": 120044,
+        "games": 10000,
+        "by_seat": [
+          {
+            "seat": 0,
+            "games": 5000,
+            "mean_reward": 0.5088,
+            "standard_error": 0.021207415280806344,
+            "ci95": [
+              0.4672334660496196,
+              0.5503665339503805
+            ],
+            "wins": 3758,
+            "losses": 1242,
+            "action_counts": {
+              "bet": 5000
+            },
+            "action_frequencies": {
+              "bet": 1.0
+            }
+          },
+          {
+            "seat": 1,
+            "games": 5000,
+            "mean_reward": 0.4012,
+            "standard_error": 0.02259180802764559,
+            "ci95": [
+              0.35692005626581463,
+              0.44547994373418537
+            ],
+            "wins": 3095,
+            "losses": 1905,
+            "action_counts": {
+              "call": 1646,
+              "bet": 2468,
+              "fold": 886
+            },
+            "action_frequencies": {
+              "call": 0.3292,
+              "bet": 0.4936,
+              "fold": 0.1772
+            }
+          }
+        ],
+        "mean_reward": 0.455,
+        "ci95": [
+          0.42463352933846793,
+          0.4853664706615321
+        ],
+        "random_policy_baseline": 0.0
+      },
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      }
+    },
+    {
+      "episode": 25000,
+      "epsilon": 0.050000000000000044,
+      "training_mean_reward": 0.3532,
+      "mean_loss": 1.2893617124910879,
+      "updates": 26680,
+      "evaluation": {
+        "seed": 125044,
+        "games": 10000,
+        "by_seat": [
+          {
+            "seat": 0,
+            "games": 5000,
+            "mean_reward": 0.4964,
+            "standard_error": 0.021271763104668034,
+            "ci95": [
+              0.45470734431485066,
+              0.5380926556851493
+            ],
+            "wins": 3742,
+            "losses": 1258,
+            "action_counts": {
+              "bet": 3332,
+              "check": 1668,
+              "call": 835
+            },
+            "action_frequencies": {
+              "bet": 0.5710368466152528,
+              "check": 0.2858611825192802,
+              "call": 0.143101970865467
+            }
+          },
+          {
+            "seat": 1,
+            "games": 5000,
+            "mean_reward": 0.4316,
+            "standard_error": 0.022633752347966298,
+            "ci95": [
+              0.38723784539798606,
+              0.4759621546020139
+            ],
+            "wins": 3131,
+            "losses": 1869,
+            "action_counts": {
+              "bet": 2491,
+              "call": 1648,
+              "fold": 861
+            },
+            "action_frequencies": {
+              "bet": 0.4982,
+              "call": 0.3296,
+              "fold": 0.1722
+            }
+          }
+        ],
+        "mean_reward": 0.46399999999999997,
+        "ci95": [
+          0.43356039463538737,
+          0.49443960536461257
+        ],
+        "random_policy_baseline": 0.0
+      },
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      }
+    },
+    {
+      "episode": 30000,
+      "epsilon": 0.050000000000000044,
+      "training_mean_reward": 0.3952,
+      "mean_loss": 1.4375070898795055,
+      "updates": 31936,
+      "evaluation": {
+        "seed": 130044,
+        "games": 10000,
+        "by_seat": [
+          {
+            "seat": 0,
+            "games": 5000,
+            "mean_reward": 0.543,
+            "standard_error": 0.02088534030098379,
+            "ci95": [
+              0.5020647330100718,
+              0.5839352669899283
+            ],
+            "wins": 3814,
+            "losses": 1186,
+            "action_counts": {
+              "check": 1738,
+              "call": 857,
+              "bet": 3262
+            },
+            "action_frequencies": {
+              "check": 0.29673894485231345,
+              "call": 0.14632064196687725,
+              "bet": 0.5569404131808093
+            }
+          },
+          {
+            "seat": 1,
+            "games": 5000,
+            "mean_reward": 0.4526,
+            "standard_error": 0.022570169040264213,
+            "ci95": [
+              0.40836246868108217,
+              0.49683753131891784
+            ],
+            "wins": 3201,
+            "losses": 1799,
+            "action_counts": {
+              "call": 1663,
+              "bet": 2567,
+              "fold": 770
+            },
+            "action_frequencies": {
+              "call": 0.3326,
+              "bet": 0.5134,
+              "fold": 0.154
+            }
+          }
+        ],
+        "mean_reward": 0.4978,
+        "ci95": [
+          0.46766424357706887,
+          0.5279357564229312
+        ],
+        "random_policy_baseline": 0.0
+      },
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      }
+    }
+  ]
+}

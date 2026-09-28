@@ -1,0 +1,785 @@
+{
+  "checkpoints": {
+    "initial": {
+      "checkpoint": "checkpoints\\dqn_seed42\\agent_30000.pt",
+      "sha256": "0931914e1931ce263c88f6fe4b840100ceb1eb52e1e342bbb08e68d64dc3dc5a",
+      "exact_vs_random": {
+        "by_seat": [
+          0.5,
+          0.4166666666666667
+        ],
+        "mean_reward": 0.45833333333333337
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.3333333333333333,
+          -0.3333333333333333
+        ],
+        "mean_worst_case": -0.3333333333333333
+      },
+      "decisions": [
+        {
+          "seat": 0,
+          "card": "jack",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -0.9497792720794678,
+            "bet": -0.4803261458873749
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "queen",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -0.01604723371565342,
+            "bet": 0.518645703792572
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "king",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 1.5124504566192627,
+            "bet": 1.5406967401504517
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "jack",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9871170520782471,
+            "call": -1.8542509078979492
+          },
+          "greedy_action": "fold",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "queen",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9895650744438171,
+            "call": -0.058626946061849594
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "call",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "king",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.013887882232666,
+            "call": 2.0103890895843506
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "call",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "jack",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -1.0530251264572144,
+            "bet": -0.6185078024864197
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": false
+        },
+        {
+          "seat": 1,
+          "card": "queen",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -0.2465079128742218,
+            "bet": 0.5510863661766052
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": false
+        },
+        {
+          "seat": 1,
+          "card": "king",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 0.9635561108589172,
+            "bet": 1.5076199769973755
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": false
+        },
+        {
+          "seat": 1,
+          "card": "jack",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9975211024284363,
+            "call": -1.8228100538253784
+          },
+          "greedy_action": "fold",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "queen",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.0022242069244385,
+            "call": -0.05828843265771866
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "call",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "king",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.0212836265563965,
+            "call": 2.0061287879943848
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "call",
+          "best_response_reaches_state": true
+        }
+      ],
+      "exact_vs_first": {
+        "by_seat": [
+          -0.3333333333333333,
+          0.3333333333333333
+        ],
+        "mean_reward": 0.0
+      }
+    },
+    "selected": {
+      "checkpoint": "checkpoints\\self_play_seed43\\agent_10000.pt",
+      "sha256": "7e75ebca5daef2da2672057fd9b98412a3a4a57946ab5c3960119bfdbfe74b70",
+      "exact_vs_random": {
+        "by_seat": [
+          0.16666666666666666,
+          0.25
+        ],
+        "mean_reward": 0.20833333333333331
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.16666666666666666
+      },
+      "decisions": [
+        {
+          "seat": 0,
+          "card": "jack",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -0.9940735101699829,
+            "bet": -1.8096983432769775
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "queen",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -0.09364959597587585,
+            "bet": -0.41391807794570923
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "king",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 1.6518033742904663,
+            "bet": 1.2922046184539795
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "bet",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "jack",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.0011237859725952,
+            "call": -1.9781241416931152
+          },
+          "greedy_action": "fold",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "queen",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.0008193254470825,
+            "call": -0.10778076201677322
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "king",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9825984239578247,
+            "call": 1.9793508052825928
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": false
+        },
+        {
+          "seat": 1,
+          "card": "jack",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -1.0019245147705078,
+            "bet": -1.5119454860687256
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "queen",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 0.10958266258239746,
+            "bet": -0.6506765484809875
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "king",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 0.9549566507339478,
+            "bet": 1.403045892715454
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "bet",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "jack",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9997395873069763,
+            "call": -1.9758411645889282
+          },
+          "greedy_action": "fold",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": false
+        },
+        {
+          "seat": 1,
+          "card": "queen",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9968925714492798,
+            "call": -0.017381221055984497
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": false
+        },
+        {
+          "seat": 1,
+          "card": "king",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9898450374603271,
+            "call": 1.9942820072174072
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": false
+        }
+      ],
+      "exact_vs_first": {
+        "by_seat": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "mean_reward": 0.3333333333333333
+      }
+    },
+    "final": {
+      "checkpoint": "checkpoints\\self_play_seed43\\agent_30000.pt",
+      "sha256": "dc9b233c55cd8c15294e41a54472b3e39a616137f569745622e402f63f807890",
+      "exact_vs_random": {
+        "by_seat": [
+          0.0,
+          0.25
+        ],
+        "mean_reward": 0.125
+      },
+      "best_response": {
+        "worst_case_by_seat": [
+          -0.3333333333333333,
+          -0.16666666666666666
+        ],
+        "mean_worst_case": -0.25
+      },
+      "decisions": [
+        {
+          "seat": 0,
+          "card": "jack",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -1.0027437210083008,
+            "bet": -1.667557954788208
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "queen",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -0.23897582292556763,
+            "bet": -0.31074535846710205
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "king",
+          "history": "start",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 1.0067976713180542,
+            "bet": 1.44468355178833
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "bet",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "jack",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.002434492111206,
+            "call": -1.9974840879440308
+          },
+          "greedy_action": "fold",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "queen",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.0009143352508545,
+            "call": -1.0799535512924194
+          },
+          "greedy_action": "fold",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 0,
+          "card": "king",
+          "history": "check-bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -0.9957083463668823,
+            "call": 1.9717391729354858
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": false
+        },
+        {
+          "seat": 1,
+          "card": "jack",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": -1.0034481287002563,
+            "bet": -1.7916468381881714
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "bet",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "queen",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 0.3099571764469147,
+            "bet": 0.24891836941242218
+          },
+          "greedy_action": "check",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "king",
+          "history": "check",
+          "legal_actions": [
+            "check",
+            "bet"
+          ],
+          "q_values": {
+            "check": 0.9247190356254578,
+            "bet": 1.5377914905548096
+          },
+          "greedy_action": "bet",
+          "best_response_action_in_this_seat": "check",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "jack",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.0015087127685547,
+            "call": -1.9867888689041138
+          },
+          "greedy_action": "fold",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "queen",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.0013530254364014,
+            "call": -0.7951958179473877
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": true
+        },
+        {
+          "seat": 1,
+          "card": "king",
+          "history": "bet",
+          "legal_actions": [
+            "fold",
+            "call"
+          ],
+          "q_values": {
+            "fold": -1.000400185585022,
+            "call": 2.043595314025879
+          },
+          "greedy_action": "call",
+          "best_response_action_in_this_seat": "fold",
+          "best_response_reaches_state": false
+        }
+      ],
+      "exact_vs_first": {
+        "by_seat": [
+          -0.16666666666666666,
+          0.3333333333333333
+        ],
+        "mean_reward": 0.08333333333333333
+      }
+    }
+  },
+  "policy_changes": {
+    "initial_to_selected": [
+      {
+        "seat": 0,
+        "card": "jack",
+        "history": "start",
+        "from": "bet",
+        "to": "check"
+      },
+      {
+        "seat": 0,
+        "card": "queen",
+        "history": "start",
+        "from": "bet",
+        "to": "check"
+      },
+      {
+        "seat": 0,
+        "card": "king",
+        "history": "start",
+        "from": "bet",
+        "to": "check"
+      },
+      {
+        "seat": 1,
+        "card": "jack",
+        "history": "check",
+        "from": "bet",
+        "to": "check"
+      },
+      {
+        "seat": 1,
+        "card": "queen",
+        "history": "check",
+        "from": "bet",
+        "to": "check"
+      }
+    ],
+    "selected_to_final": [
+      {
+        "seat": 0,
+        "card": "king",
+        "history": "start",
+        "from": "check",
+        "to": "bet"
+      },
+      {
+        "seat": 0,
+        "card": "queen",
+        "history": "check-bet",
+        "from": "call",
+        "to": "fold"
+      }
+    ]
+  },
+  "one_change_effects": {
+    "initial_to_selected": [
+      {
+        "seat": 0,
+        "card": "jack",
+        "history": "start",
+        "from": "bet",
+        "to": "check",
+        "delta_vs_random": -0.08333333333333337,
+        "delta_worst_case": 0.08333333333333331
+      },
+      {
+        "seat": 0,
+        "card": "queen",
+        "history": "start",
+        "from": "bet",
+        "to": "check",
+        "delta_vs_random": -0.08333333333333337,
+        "delta_worst_case": 0.0
+      },
+      {
+        "seat": 0,
+        "card": "king",
+        "history": "start",
+        "from": "bet",
+        "to": "check",
+        "delta_vs_random": 0.0,
+        "delta_worst_case": -0.08333333333333331
+      },
+      {
+        "seat": 1,
+        "card": "jack",
+        "history": "check",
+        "from": "bet",
+        "to": "check",
+        "delta_vs_random": -0.04166666666666674,
+        "delta_worst_case": 0.08333333333333331
+      },
+      {
+        "seat": 1,
+        "card": "queen",
+        "history": "check",
+        "from": "bet",
+        "to": "check",
+        "delta_vs_random": -0.04166666666666674,
+        "delta_worst_case": 0.08333333333333331
+      }
+    ],
+    "selected_to_final": [
+      {
+        "seat": 0,
+        "card": "king",
+        "history": "start",
+        "from": "check",
+        "to": "bet",
+        "delta_vs_random": 0.0,
+        "delta_worst_case": 0.0
+      },
+      {
+        "seat": 0,
+        "card": "queen",
+        "history": "check-bet",
+        "from": "call",
+        "to": "fold",
+        "delta_vs_random": -0.08333333333333331,
+        "delta_worst_case": 0.0
+      }
+    ]
+  }
+}
