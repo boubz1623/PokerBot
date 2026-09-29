@@ -1,0 +1,11 @@
+{
+  "game": "kuhn",
+  "algorithm": "deep_cfr",
+  "selection_rule": "lowest exact seat-balanced exploitability among seeds 42, 43, and 44",
+  "selected_seed": 44,
+  "checkpoint": "checkpoints/retrained_kuhn_deep_cfr/seed44/average_policy.pt",
+  "exact_exploitability": 0.05062531383555355,
+  "exact_mean_reward_vs_random": 0.17176287604925214,
+  "exact_mean_reward_vs_cfr": -0.02751923808437428,
+  "reference_cfr_checkpoint": "checkpoints/cfr/agent_20000.json"
+}

@@ -1,0 +1,375 @@
+{
+  "settings": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "iterations": 20,
+    "traversals_per_player_per_iteration": 20,
+    "value_steps": 500,
+    "policy_steps": 500,
+    "pairs": 1000,
+    "test_seed": 95001,
+    "negative_regret_fallback": "uniform",
+    "probe_fraction": 0.1,
+    "earlier_checkpoint": "checkpoints\\holdem_deep_cfr_seed42\\average_policy.pt",
+    "selection": "final iteration fixed before test; no checkpoint selection"
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "sd_policy": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\sd_cfr_policy.json",
+      "distilled_policy": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\average_policy.pt",
+      "matched_training_comparison": {
+        "candidate": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\sd_cfr_policy.json",
+        "reference": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\average_policy.pt",
+        "pairs": 1000,
+        "seed": 95001,
+        "method": "same deal pairs and independent identically seeded opponent copies; normal-approximation CI over paired deal differences",
+        "results": {
+          "random": {
+            "candidate_net_chips_per_hand": 0.6085,
+            "reference_net_chips_per_hand": 1.414,
+            "difference_net_chips_per_hand": -0.8055,
+            "difference_approx_95_percent_ci": [
+              -1.2632385221567726,
+              -0.34776147784322736
+            ]
+          },
+          "call_check": {
+            "candidate_net_chips_per_hand": 0.045,
+            "reference_net_chips_per_hand": 0.1085,
+            "difference_net_chips_per_hand": -0.0635,
+            "difference_approx_95_percent_ci": [
+              -0.3496803831853611,
+              0.2226803831853611
+            ]
+          },
+          "aggressive": {
+            "candidate_net_chips_per_hand": -4.197,
+            "reference_net_chips_per_hand": -4.4215,
+            "difference_net_chips_per_hand": 0.2245,
+            "difference_approx_95_percent_ci": [
+              -0.8419559846363874,
+              1.2909559846363874
+            ]
+          },
+          "hand_aware": {
+            "candidate_net_chips_per_hand": -0.6075,
+            "reference_net_chips_per_hand": -0.6165,
+            "difference_net_chips_per_hand": 0.009,
+            "difference_approx_95_percent_ci": [
+              -0.4046433982203648,
+              0.42264339822036484
+            ]
+          },
+          "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": {
+            "candidate_net_chips_per_hand": -0.8035,
+            "reference_net_chips_per_hand": -1.496,
+            "difference_net_chips_per_hand": 0.6925,
+            "difference_approx_95_percent_ci": [
+              -0.09587692107245227,
+              1.4808769210724524
+            ]
+          }
+        }
+      },
+      "versus_earlier_policy": {
+        "candidate": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\sd_cfr_policy.json",
+        "reference": "checkpoints\\holdem_deep_cfr_seed42\\average_policy.pt",
+        "pairs": 1000,
+        "seed": 95001,
+        "method": "same deal pairs and independent identically seeded opponent copies; normal-approximation CI over paired deal differences",
+        "results": {
+          "random": {
+            "candidate_net_chips_per_hand": 0.6085,
+            "reference_net_chips_per_hand": 2.531,
+            "difference_net_chips_per_hand": -1.9225,
+            "difference_approx_95_percent_ci": [
+              -2.4142576838338266,
+              -1.4307423161661736
+            ]
+          },
+          "call_check": {
+            "candidate_net_chips_per_hand": 0.045,
+            "reference_net_chips_per_hand": 0.0925,
+            "difference_net_chips_per_hand": -0.0475,
+            "difference_approx_95_percent_ci": [
+              -0.4013469721075336,
+              0.30634697210753364
+            ]
+          },
+          "aggressive": {
+            "candidate_net_chips_per_hand": -4.197,
+            "reference_net_chips_per_hand": -3.7125,
+            "difference_net_chips_per_hand": -0.4845,
+            "difference_approx_95_percent_ci": [
+              -2.0280142207330667,
+              1.0590142207330666
+            ]
+          },
+          "hand_aware": {
+            "candidate_net_chips_per_hand": -0.6075,
+            "reference_net_chips_per_hand": -0.739,
+            "difference_net_chips_per_hand": 0.1315,
+            "difference_approx_95_percent_ci": [
+              -0.34618081042579996,
+              0.6091808104258
+            ]
+          },
+          "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": {
+            "candidate_net_chips_per_hand": -0.8035,
+            "reference_net_chips_per_hand": 0.252,
+            "difference_net_chips_per_hand": -1.0555,
+            "difference_approx_95_percent_ci": [
+              -2.045751914901742,
+              -0.0652480850982583
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "sd_policy": "checkpoints\\holdem_sd_cfr_seed42_44\\seed43\\sd_cfr_policy.json",
+      "distilled_policy": "checkpoints\\holdem_sd_cfr_seed42_44\\seed43\\average_policy.pt",
+      "matched_training_comparison": {
+        "candidate": "checkpoints\\holdem_sd_cfr_seed42_44\\seed43\\sd_cfr_policy.json",
+        "reference": "checkpoints\\holdem_sd_cfr_seed42_44\\seed43\\average_policy.pt",
+        "pairs": 1000,
+        "seed": 95001,
+        "method": "same deal pairs and independent identically seeded opponent copies; normal-approximation CI over paired deal differences",
+        "results": {
+          "random": {
+            "candidate_net_chips_per_hand": 1.014,
+            "reference_net_chips_per_hand": 1.2555,
+            "difference_net_chips_per_hand": -0.2415,
+            "difference_approx_95_percent_ci": [
+              -0.7110880596759145,
+              0.2280880596759145
+            ]
+          },
+          "call_check": {
+            "candidate_net_chips_per_hand": -0.078,
+            "reference_net_chips_per_hand": 0.0505,
+            "difference_net_chips_per_hand": -0.1285,
+            "difference_approx_95_percent_ci": [
+              -0.40527794885679275,
+              0.14827794885679274
+            ]
+          },
+          "aggressive": {
+            "candidate_net_chips_per_hand": -6.8555,
+            "reference_net_chips_per_hand": -6.1825,
+            "difference_net_chips_per_hand": -0.673,
+            "difference_approx_95_percent_ci": [
+              -1.8223556699340764,
+              0.4763556699340763
+            ]
+          },
+          "hand_aware": {
+            "candidate_net_chips_per_hand": -0.6305,
+            "reference_net_chips_per_hand": -0.554,
+            "difference_net_chips_per_hand": -0.0765,
+            "difference_approx_95_percent_ci": [
+              -0.5034240064738731,
+              0.3504240064738731
+            ]
+          },
+          "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": {
+            "candidate_net_chips_per_hand": -1.8,
+            "reference_net_chips_per_hand": -1.3375,
+            "difference_net_chips_per_hand": -0.4625,
+            "difference_approx_95_percent_ci": [
+              -1.3067001426384806,
+              0.3817001426384805
+            ]
+          }
+        }
+      },
+      "versus_earlier_policy": {
+        "candidate": "checkpoints\\holdem_sd_cfr_seed42_44\\seed43\\sd_cfr_policy.json",
+        "reference": "checkpoints\\holdem_deep_cfr_seed42\\average_policy.pt",
+        "pairs": 1000,
+        "seed": 95001,
+        "method": "same deal pairs and independent identically seeded opponent copies; normal-approximation CI over paired deal differences",
+        "results": {
+          "random": {
+            "candidate_net_chips_per_hand": 1.014,
+            "reference_net_chips_per_hand": 2.531,
+            "difference_net_chips_per_hand": -1.517,
+            "difference_approx_95_percent_ci": [
+              -2.02351684858008,
+              -1.01048315141992
+            ]
+          },
+          "call_check": {
+            "candidate_net_chips_per_hand": -0.078,
+            "reference_net_chips_per_hand": 0.0925,
+            "difference_net_chips_per_hand": -0.1705,
+            "difference_approx_95_percent_ci": [
+              -0.5015410783016561,
+              0.160541078301656
+            ]
+          },
+          "aggressive": {
+            "candidate_net_chips_per_hand": -6.8555,
+            "reference_net_chips_per_hand": -3.7125,
+            "difference_net_chips_per_hand": -3.143,
+            "difference_approx_95_percent_ci": [
+              -4.730657708487859,
+              -1.5553422915121402
+            ]
+          },
+          "hand_aware": {
+            "candidate_net_chips_per_hand": -0.6305,
+            "reference_net_chips_per_hand": -0.739,
+            "difference_net_chips_per_hand": 0.1085,
+            "difference_approx_95_percent_ci": [
+              -0.3889652081882288,
+              0.6059652081882287
+            ]
+          },
+          "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": {
+            "candidate_net_chips_per_hand": -1.8,
+            "reference_net_chips_per_hand": 0.252,
+            "difference_net_chips_per_hand": -2.052,
+            "difference_approx_95_percent_ci": [
+              -3.0870445613390554,
+              -1.0169554386609447
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "sd_policy": "checkpoints\\holdem_sd_cfr_seed42_44\\seed44\\sd_cfr_policy.json",
+      "distilled_policy": "checkpoints\\holdem_sd_cfr_seed42_44\\seed44\\average_policy.pt",
+      "matched_training_comparison": {
+        "candidate": "checkpoints\\holdem_sd_cfr_seed42_44\\seed44\\sd_cfr_policy.json",
+        "reference": "checkpoints\\holdem_sd_cfr_seed42_44\\seed44\\average_policy.pt",
+        "pairs": 1000,
+        "seed": 95001,
+        "method": "same deal pairs and independent identically seeded opponent copies; normal-approximation CI over paired deal differences",
+        "results": {
+          "random": {
+            "candidate_net_chips_per_hand": 0.8745,
+            "reference_net_chips_per_hand": 0.9015,
+            "difference_net_chips_per_hand": -0.027,
+            "difference_approx_95_percent_ci": [
+              -0.47319000548487705,
+              0.419190005484877
+            ]
+          },
+          "call_check": {
+            "candidate_net_chips_per_hand": -0.1485,
+            "reference_net_chips_per_hand": -0.1415,
+            "difference_net_chips_per_hand": -0.007,
+            "difference_approx_95_percent_ci": [
+              -0.30704255514259393,
+              0.2930425551425939
+            ]
+          },
+          "aggressive": {
+            "candidate_net_chips_per_hand": -3.134,
+            "reference_net_chips_per_hand": -2.771,
+            "difference_net_chips_per_hand": -0.363,
+            "difference_approx_95_percent_ci": [
+              -1.3174563449021248,
+              0.5914563449021248
+            ]
+          },
+          "hand_aware": {
+            "candidate_net_chips_per_hand": -0.5105,
+            "reference_net_chips_per_hand": -0.5455,
+            "difference_net_chips_per_hand": 0.035,
+            "difference_approx_95_percent_ci": [
+              -0.3291873057008352,
+              0.39918730570083527
+            ]
+          },
+          "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": {
+            "candidate_net_chips_per_hand": -1.1685,
+            "reference_net_chips_per_hand": -1.1065,
+            "difference_net_chips_per_hand": -0.062,
+            "difference_approx_95_percent_ci": [
+              -0.7838557766284424,
+              0.6598557766284425
+            ]
+          }
+        }
+      },
+      "versus_earlier_policy": {
+        "candidate": "checkpoints\\holdem_sd_cfr_seed42_44\\seed44\\sd_cfr_policy.json",
+        "reference": "checkpoints\\holdem_deep_cfr_seed42\\average_policy.pt",
+        "pairs": 1000,
+        "seed": 95001,
+        "method": "same deal pairs and independent identically seeded opponent copies; normal-approximation CI over paired deal differences",
+        "results": {
+          "random": {
+            "candidate_net_chips_per_hand": 0.8745,
+            "reference_net_chips_per_hand": 2.531,
+            "difference_net_chips_per_hand": -1.6565,
+            "difference_approx_95_percent_ci": [
+              -2.1626923666793925,
+              -1.1503076333206077
+            ]
+          },
+          "call_check": {
+            "candidate_net_chips_per_hand": -0.1485,
+            "reference_net_chips_per_hand": 0.0925,
+            "difference_net_chips_per_hand": -0.241,
+            "difference_approx_95_percent_ci": [
+              -0.5975854562626159,
+              0.11558545626261596
+            ]
+          },
+          "aggressive": {
+            "candidate_net_chips_per_hand": -3.134,
+            "reference_net_chips_per_hand": -3.7125,
+            "difference_net_chips_per_hand": 0.5785,
+            "difference_approx_95_percent_ci": [
+              -1.0041974415509403,
+              2.1611974415509403
+            ]
+          },
+          "hand_aware": {
+            "candidate_net_chips_per_hand": -0.5105,
+            "reference_net_chips_per_hand": -0.739,
+            "difference_net_chips_per_hand": 0.2285,
+            "difference_approx_95_percent_ci": [
+              -0.27658688775752693,
+              0.733586887757527
+            ]
+          },
+          "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": {
+            "candidate_net_chips_per_hand": -1.1685,
+            "reference_net_chips_per_hand": 0.252,
+            "difference_net_chips_per_hand": -1.4205,
+            "difference_approx_95_percent_ci": [
+              -2.406558313247612,
+              -0.4344416867523885
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "complete": true,
+  "mean_sd_minus_distilled": {
+    "random": -0.358,
+    "call_check": -0.06633333333333334,
+    "aggressive": -0.2705,
+    "hand_aware": -0.010833333333333332,
+    "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": 0.055999999999999994
+  },
+  "mean_sd_minus_earlier": {
+    "random": -1.6986666666666668,
+    "call_check": -0.153,
+    "aggressive": -1.0163333333333333,
+    "hand_aware": 0.15616666666666668,
+    "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": -1.5093333333333334
+  }
+}

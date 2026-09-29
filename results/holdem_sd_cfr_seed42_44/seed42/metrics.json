@@ -1,0 +1,94 @@
+{
+  "settings": {
+    "seed": 42,
+    "traversals_per_player_per_iteration": 20,
+    "value_steps": 500,
+    "policy_steps": 500,
+    "batch_size": 128,
+    "reservoir_capacity": 100000,
+    "hidden_size": 128,
+    "learning_rate": 0.001,
+    "negative_regret_fallback": "uniform",
+    "probe_fraction": 0.1,
+    "save_iteration_models": true,
+    "eval_pairs": 0,
+    "checkpoint_every": 20,
+    "validation_seed": 1042,
+    "opponent_checkpoints": [],
+    "iterations": 20
+  },
+  "training": {
+    "decision_visits": 95969,
+    "advantage_samples": [
+      11729,
+      27372
+    ],
+    "advantage_probe_samples": [
+      1336,
+      3059
+    ],
+    "advantage_diagnostics": {
+      "0": {
+        "0": {
+          "samples": 31,
+          "mean_squared_error": 19.961816584551208,
+          "zero_prediction_mse": 25.655506546138437,
+          "best_action_accuracy": 0.5483870967741935
+        },
+        "1": {
+          "samples": 106,
+          "mean_squared_error": 115.18155343500227,
+          "zero_prediction_mse": 159.42070287585247,
+          "best_action_accuracy": 0.5566037735849056
+        },
+        "2": {
+          "samples": 272,
+          "mean_squared_error": 167.8254264931094,
+          "zero_prediction_mse": 388.2967910655528,
+          "best_action_accuracy": 0.6507352941176471
+        },
+        "3": {
+          "samples": 927,
+          "mean_squared_error": 147.7569041314787,
+          "zero_prediction_mse": 658.8793887519397,
+          "best_action_accuracy": 0.7087378640776699
+        }
+      },
+      "1": {
+        "0": {
+          "samples": 86,
+          "mean_squared_error": 46.626436844959045,
+          "zero_prediction_mse": 48.17719344017925,
+          "best_action_accuracy": 0.5116279069767442
+        },
+        "1": {
+          "samples": 162,
+          "mean_squared_error": 86.79806723894069,
+          "zero_prediction_mse": 102.22489915585813,
+          "best_action_accuracy": 0.5555555555555556
+        },
+        "2": {
+          "samples": 601,
+          "mean_squared_error": 179.97159467582992,
+          "zero_prediction_mse": 312.35088599555104,
+          "best_action_accuracy": 0.6622296173044925
+        },
+        "3": {
+          "samples": 2210,
+          "mean_squared_error": 193.2215567210186,
+          "zero_prediction_mse": 680.4074438581839,
+          "best_action_accuracy": 0.6262443438914027
+        }
+      }
+    },
+    "strategy_samples": 52473,
+    "traversal_seconds": 24.101051599995117,
+    "value_fitting_seconds": 35.73848319998069,
+    "policy_fitting_seconds": 0.9101031999998668
+  },
+  "average_policy_checkpoint": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\average_policy.pt",
+  "sd_cfr_policy_manifest": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\sd_cfr_policy.json",
+  "training_state_checkpoint": "checkpoints\\holdem_sd_cfr_seed42_44\\seed42\\trainer_latest.pt",
+  "learning_curve": "results\\holdem_sd_cfr_seed42_44\\seed42\\learning_curve.json",
+  "benchmark": null
+}

@@ -1,4 +1,7 @@
+from collections import namedtuple
 from pathlib import Path
+import random
+from statistics import mean, pstdev
 import tempfile
 import unittest
 
@@ -30,6 +33,58 @@ class DeepCFRTests(unittest.TestCase):
         env = KuhnPoker()
         env.reset(cards=(Card.JACK, Card.KING))
         self.assertEqual(first.strategy(env.observe(0)), second.strategy(env.observe(0)))
+
+    def test_baseline_defaults_to_zero_and_off(self):
+        trainer = DeepCFRTrainer(game="kuhn", seed=1)
+        self.assertEqual(trainer.baseline_learning_rate, 0.0)
+        self.assertEqual(trainer._value_baseline, {})
+
+    def test_baseline_control_variate_is_unbiased_and_reduces_variance(self):
+        # Exercise the exact control-variate construction used in _visit's
+        # opponent branch (VR-MCCFR / Schmid et al. 2019), independent of
+        # the game tree: a known true action distribution p, an off-policy
+        # sampling distribution q, and known per-action "true" values with
+        # deliberately high spread. The estimator's Monte Carlo average must
+        # converge to sum(p*v) regardless of the baseline (unbiasedness);
+        # a baseline pre-seeded near the true values must sharply cut the
+        # estimator's variance versus the plain b=0 estimator.
+        Fake = namedtuple("Fake", ["round"])
+        observation = Fake(round=0)
+        actions = (Action.CHECK, Action.BET)
+        probabilities = (0.7, 0.3)
+        epsilon = 0.5
+        sampling_probabilities = tuple((1 - epsilon) * p + epsilon / 2
+                                       for p in probabilities)
+        true_values = (10.0, -40.0)
+        true_expectation = sum(p * v for p, v in zip(probabilities, true_values))
+
+        def run(trainer, trials=6000):
+            rng = random.Random(0)
+            estimates = []
+            for _ in range(trials):
+                chosen = 0 if rng.random() < sampling_probabilities[0] else 1
+                value = true_values[chosen]
+                baseline = trainer._baseline(0, observation, actions)
+                correction = (probabilities[chosen] * (value - baseline[chosen]) /
+                             sampling_probabilities[chosen])
+                estimates.append(sum(p * b for p, b in zip(probabilities, baseline)) +
+                                 correction)
+                trainer._update_baseline(0, observation, actions[chosen], value)
+            return estimates
+
+        cold = DeepCFRTrainer(game="kuhn", seed=1)
+        cold.baseline_learning_rate = 0.05
+        cold_estimates = run(cold)
+
+        warm = DeepCFRTrainer(game="kuhn", seed=1)
+        warm.baseline_learning_rate = 0.05
+        for action, value in zip(actions, true_values):
+            warm._value_baseline[warm._baseline_key(0, observation, action)] = value
+        warm_estimates = run(warm)
+
+        self.assertAlmostEqual(mean(cold_estimates), true_expectation, delta=1.5)
+        self.assertAlmostEqual(mean(warm_estimates), true_expectation, delta=1.5)
+        self.assertLess(pstdev(warm_estimates), pstdev(cold_estimates) * 0.3)
 
     def test_advantage_network_controls_traversal_strategy(self):
         trainer = DeepCFRTrainer(game="kuhn", seed=4, reservoir_capacity=20)

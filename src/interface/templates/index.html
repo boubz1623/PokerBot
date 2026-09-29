@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuhn Poker · Play the AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='game.js') }}" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Poker RL / Human vs AI</p>
+        <h1>Kuhn Poker</h1>
+        <p class="intro">One private card each. One possible bet. Every hand takes just a few moves.</p>
+      </div>
+      <div class="record" aria-label="Session record">
+        <span>Net chips</span>
+        <strong id="net-chips">0</strong>
+        <small><span id="hands-completed">0</span> hands complete</small>
+      </div>
+    </header>
+
+    <section class="table-panel" aria-label="Poker table">
+      <div class="table-topline">
+        <span class="pill" id="hand-number">Hand 1</span>
+        <span class="pill" id="seat-label">You are Player 0</span>
+      </div>
+
+      <div class="player-area ai-area">
+        <div class="player-label"><strong>Deep CFR AI</strong><span id="ai-contribution">Ante 1</span></div>
+        <div class="card card-back" id="ai-card" aria-label="AI card hidden">?</div>
+      </div>
+
+      <div class="pot-area">
+        <span>Pot</span>
+        <strong id="pot">2</strong>
+        <small>chips</small>
+      </div>
+
+      <div class="player-area human-area">
+        <div class="card" id="human-card" aria-label="Your card">—</div>
+        <div class="player-label"><strong>You</strong><span id="human-contribution">Ante 1</span></div>
+      </div>
+    </section>
+
+    <div class="lower-grid">
+      <section class="panel action-panel" aria-labelledby="status-title">
+        <p class="eyebrow">Your move</p>
+        <h2 id="status-title" aria-live="polite">Loading hand…</h2>
+        <p id="result-detail" class="detail"></p>
+        <p id="turn-help" class="turn-help"></p>
+        <div id="actions" class="actions"></div>
+        <button id="new-hand" class="button button-primary hidden" type="button">Deal next hand</button>
+        <p id="error" class="error" role="alert"></p>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <p class="eyebrow">This hand</p>
+        <h2 id="history-title">Action history</h2>
+        <ol id="history" class="history"><li>Cards dealt. You act first.</li></ol>
+      </section>
+    </div>
+
+    <aside class="rules">
+      <h2>How to play Kuhn Poker</h2>
+      <ol>
+        <li>There are three cards: Jack (J), Queen (Q), and King (K). Each player gets one private card. The third card is unused.</li>
+        <li>Both players put one chip in the pot. Player 0 acts first. Seats alternate each hand.</li>
+        <li><strong>Check</strong> adds nothing. <strong>Bet</strong> adds one chip. Facing a bet, <strong>Fold</strong> gives up the hand; <strong>Call</strong> matches the one-chip bet.</li>
+        <li>If both players check, or a bet is called, the higher card wins the pot. A folded card stays hidden.</li>
+      </ol>
+      <p class="example"><strong>Example:</strong> You hold K, bet, and the AI calls. The pot is four chips. If you win, your net result is +2 chips: four received minus your two chips contributed.</p>
+      <p>Your net chips measure winnings after antes and bets. Your score lasts until this local server stops.</p>
+    </aside>
+  </main>
+</body>
+</html>

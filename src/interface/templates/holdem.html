@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hold'em · Play the AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='holdem.css') }}">
+  <script src="{{ url_for('static', filename='holdem.js') }}" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Poker RL / Human vs AI</p>
+        <h1>Heads-Up Hold'em</h1>
+        <p class="intro">Fixed-limit Texas Hold'em. Two hole cards, up to five community cards, four betting rounds.</p>
+      </div>
+      <div class="record" aria-label="Session record">
+        <span>Net chips</span>
+        <strong id="net-chips">0</strong>
+        <small><span id="hands-completed">0</span> hands complete</small>
+      </div>
+    </header>
+
+    <section class="table-panel holdem-table" aria-label="Poker table">
+      <div class="table-topline">
+        <span class="pill" id="hand-number">Hand 1</span>
+        <span class="pill" id="seat-label">You are Player 0</span>
+        <span class="pill" id="street-label">Preflop</span>
+      </div>
+
+      <div class="player-area ai-area">
+        <div class="player-label"><strong>Deep CFR AI</strong><span id="ai-contribution">Blind 0</span><span id="ai-category"></span></div>
+        <div class="hole-cards" id="ai-cards">
+          <div class="card card-back" aria-label="AI card hidden">?</div>
+          <div class="card card-back" aria-label="AI card hidden">?</div>
+        </div>
+      </div>
+
+      <div class="board-area">
+        <div class="community-cards" id="community-cards"></div>
+        <div class="pot-area">
+          <span>Pot</span>
+          <strong id="pot">0</strong>
+          <small>chips</small>
+        </div>
+      </div>
+
+      <div class="player-area human-area">
+        <div class="hole-cards" id="human-cards">
+          <div class="card">—</div>
+          <div class="card">—</div>
+        </div>
+        <div class="player-label"><strong>You</strong><span id="human-contribution">Blind 0</span><span id="human-category"></span></div>
+      </div>
+    </section>
+
+    <div class="lower-grid">
+      <section class="panel action-panel" aria-labelledby="status-title">
+        <p class="eyebrow">Your move</p>
+        <p id="ai-move" class="ai-move" aria-live="polite"></p>
+        <h2 id="status-title" aria-live="polite">Loading hand…</h2>
+        <p id="result-detail" class="detail"></p>
+        <p id="turn-help" class="turn-help"></p>
+        <div id="actions" class="actions"></div>
+        <button id="new-hand" class="button button-primary hidden" type="button">Deal next hand</button>
+        <p id="error" class="error" role="alert"></p>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <p class="eyebrow">This hand</p>
+        <h2 id="history-title">Action history</h2>
+        <div id="history" class="history"><p>Cards dealt.</p></div>
+      </section>
+    </div>
+
+    <details class="rules">
+      <summary>How to play</summary>
+      <p>Two hole cards each, up to five shared community cards, four betting rounds. Bet/raise amounts are fixed by the rules (2 chips preflop/flop, 4 chips turn/river) -- there's no sizing choice, only whether to make that fixed bet. Best five-card hand from your two cards plus the board wins.</p>
+    </details>
+  </main>
+</body>
+</html>

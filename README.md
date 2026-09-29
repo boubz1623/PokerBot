@@ -1,11 +1,13 @@
-# Poker RL — Kuhn Poker, PyTorch DQN, and tabular CFR
+# Poker RL — Kuhn, Leduc, and heads-up Hold'em
 
 An educational Python project progressing toward PyTorch reinforcement learning.
 Milestone 1 contains a tested game environment, a random agent, and a reproducible
 simulation. Milestone 2 adds a small PyTorch DQN trained against the random agent,
 with replay, a target network, checkpoints, and separate evaluation.
 Later experiments add frozen-opponent self-play, exact strategy analysis,
-tabular CFR, Neural Fictitious Self-Play (NFSP), and fixed-limit Leduc poker.
+tabular CFR, Neural Fictitious Self-Play (NFSP), fixed-limit Leduc poker, and
+a local browser game against a trained Kuhn Deep CFR policy. The next
+environment is two-player fixed-limit Texas Hold'em.
 
 ## Run
 
@@ -29,6 +31,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m src.evaluation.nfsp_benchmark
 .\.venv\Scripts\python.exe -m src.training.train_leduc_cfr --iterations 2000 --eval-every 500
 .\.venv\Scripts\python.exe -m src.evaluation.leduc_benchmark
+.\.venv\Scripts\python.exe -m src.interface.app
+.\.venv\Scripts\python.exe -m src.evaluation.holdem_random_vs_random --games 10000 --seed 42 --output results/holdem_random_vs_random_seed42.json
 ```
 
 Run Python normally (without `-O`) to keep the simulation's invariant assertions
@@ -154,6 +158,7 @@ seats and report chip payoffs, rather than relying only on win counts.
 src/
   env/kuhn_poker.py                 Rules, observation, transition, payoffs
   env/leduc_poker.py                Two-round fixed-limit Leduc game
+  env/holdem_poker.py               Heads-up fixed-limit Texas Hold'em rules and hand ranking
   agents/random_agent.py           Uniform legal-action policy
   agents/equilibrium_agent.py      Published mixed Kuhn equilibrium
   agents/cfr_agent.py              Saved tabular mixed CFR policy
@@ -161,11 +166,14 @@ src/
   agents/dqn_agent.py              PyTorch network, learning, checkpoints
   agents/neural_policy.py          Legal-action stochastic neural policy
   agents/advantage_network.py      Sampled-regret PyTorch regressor
+  agents/sd_cfr_policy.py          Saved per-iteration strategy policy (Single Deep CFR)
   rl/encoding.py                  Nine-input information-set encoding
   rl/leduc_encoding.py            Leduc private/public-history encoding
+  rl/holdem_encoding.py           Hold'em private/public-history encoding
   rl/replay_buffer.py             Replay memory and transition records
   rl/reservoir_buffer.py          Uniform history of best-response decisions
-  rl/traversal_buffer.py          Bounded MCCFR sample reservoirs
+  rl/traversal_buffer.py          Bounded MCCFR sample reservoirs, with optional
+                                  street-stratified sampling
   training/transitions.py         Learner-turn transition construction
   training/train_dqn.py           Training, checkpoint metrics, plots
   training/train_self_play.py     Frozen-opponent pool and self-play training
@@ -173,7 +181,11 @@ src/
   training/train_leduc_cfr.py     Full-tree Leduc CFR reference
   training/train_mccfr.py         External-sampling CFR and sample collection
   training/train_advantage_probe.py Offline neural sample check
-  training/train_deep_cfr.py      Online sampled neural CFR
+  training/train_deep_cfr.py      Online sampled neural CFR (Kuhn/Leduc); shared
+                                  opponent-exploration and VR-MCCFR baseline logic
+  training/train_holdem_deep_cfr.py Hold'em Deep CFR trainer: fallback/stratification/
+                                  exploration options, resumable snapshots, parallel
+                                  traversal collection (--workers)
   training/distill_cfr.py         Neural imitation wiring check
   training/train_nfsp.py          Neural fictitious self-play in Kuhn/Leduc
   evaluation/evaluate.py          Sampled and exact evaluation vs random
@@ -188,6 +200,23 @@ src/
   evaluation/mccfr_learning_curve.py Longer Leduc MCCFR run
   evaluation/deep_cfr_benchmark.py Paired online neural/tabular comparison
   evaluation/random_vs_random.py   Simulation and JSON statistics
+  evaluation/holdem_random_vs_random.py   Hold'em random-play rule check
+  evaluation/holdem_pokerkit_crosscheck.py Independent PokerKit rule cross-check
+  evaluation/holdem_benchmark.py   Paired fixed-opponent benchmark and AIVAT-lite
+                                  control-variate correction
+  evaluation/holdem_coverage.py   Street/aggression coverage diagnostic from saved
+                                  reservoirs (no new traversals)
+  evaluation/holdem_learning_curve.py Multi-seed training campaign and held-out
+                                  evaluation
+  evaluation/holdem_policy_fit.py Average-policy imitation error probe
+  evaluation/holdem_reselection.py Checkpoint reselection with a fresh validation budget
+  evaluation/holdem_sd_cfr_campaign.py Single Deep CFR vs. distilled-policy comparison
+  evaluation/holdem_exploitability.py Parallelized Local Best Response exploitability
+                                  estimate (approximate, not exact solving)
+  interface/app.py                  Local Flask Kuhn game and JSON API
+  interface/holdem_app.py          Local Flask Hold'em game and JSON API
+  interface/templates/             Browser game layouts (Kuhn and Hold'em)
+  interface/static/                Browser interaction and styling (Kuhn and Hold'em)
 tests/test_kuhn_environment.py     Environment and integration tests
 tests/test_dqn.py                  RL correctness and integration tests
 tests/test_self_play.py            Self-play, tournament, and best-response tests
@@ -199,12 +228,25 @@ tests/test_neural_policy.py        Mixed policy, reservoir, and NFSP checks
 tests/test_leduc.py                Leduc rules, hidden cards, and tree size
 tests/test_leduc_cfr.py            Leduc CFR information-set and learning checks
 tests/test_mccfr.py                Sampled CFR and policy compatibility tests
-tests/test_advantage_probe.py      Sample collection and neural probe tests
-tests/test_deep_cfr.py             Online traversal and benchmark checks
+tests/test_advantage_probe.py      Sample collection, neural probe, and stratified-
+                                   sampling tests
+tests/test_deep_cfr.py             Online traversal, benchmark, and VR-MCCFR
+                                   baseline checks
+tests/test_human_interface.py      Kuhn browser game state and card privacy checks
+tests/test_holdem.py               Hold'em betting, privacy, payouts, and hand ranking
+tests/test_holdem_pipeline.py      Hold'em encoding, benchmark, control-variate, and
+                                   training-state checks
+tests/test_holdem_exploitability.py Local Best Response correctness and
+                                    parallelization checks
+tests/test_holdem_interface.py     Hold'em browser game state and multi-street checks
+tests/test_holdem_parallel_training.py Parallel traversal collection correctness
+                                       and reservoir/baseline merging checks
 results/                          Recorded simulation output
-checkpoints/                      PyTorch checkpoints (ignored by Git)
+checkpoints/                      Model weights (ignored by Git); small JSON
+                                  policy/manifest files alongside them are tracked
 notebooks/                        Reserved for future analysis
-requirements.txt                  PyTorch, NumPy, Matplotlib
+requirements.txt                  PyTorch, NumPy, Matplotlib, Flask
+requirements-validation.txt       Optional PokerKit cross-check dependency
 ```
 
 ## Learning concepts and next steps
@@ -324,8 +366,7 @@ The learned policy always bets when acting first; random opponents fold often
 enough to reward that behavior. This is a useful illustration of why exploiting
 one weak opponent and learning a broadly strong poker strategy are different goals.
 
-Next come broader fixed-opponent evaluation and multiple training seeds. Leduc
-and a human-vs-AI interface remain later stages. All neural
+Next came broader fixed-opponent evaluation and multiple training seeds. All neural
 training and inference use PyTorch. This project is for local simulation and
 learning, not public poker-platform automation.
 
@@ -694,6 +735,317 @@ The strategy reservoirs cover 887–898 of 936 information sets, so unseen
 states remain a material limitation. With 500 value steps, seed-42 Kuhn
 improves from 0.0732 to 0.0582 exploitability but remains above tabular
 MCCFR's 0.0213 at the same traversal count.
+
+## Human vs AI browser game
+
+The local interface plays Kuhn Poker against the retrained seed-44 PyTorch Deep
+CFR average policy. See the [retraining report](results/retrained_kuhn_deep_cfr/report.md)
+for the three-seed comparison and exact evaluation. Start it from the project
+root with `python -m src.interface.app`, then open `http://127.0.0.1:5000`.
+The command accepts `--checkpoint` and `--port` if needed. The selected
+`.pt` checkpoint is ignored by Git, so it must be copied separately when
+moving the interface to another machine.
+
+The browser shows your private card, the pot, legal actions, action history,
+and session net chips. The AI's card is revealed at showdown and remains hidden
+after a fold. Seats alternate each hand. Game state and the AI card remain in
+server memory; the browser cookie contains only an opaque session ID. The score
+resets when the local server stops. The JSON endpoints are `/api/state`,
+`/api/action`, and `/api/new-hand`. The server binds to localhost only.
+
+A second, separate interface (`src.interface.holdem_app`) plays heads-up
+fixed-limit Hold'em against a saved checkpoint (either a PyTorch `.pt`
+average policy or a `.json` SD-CFR manifest). Start it with
+`python -m src.interface.holdem_app`, then open `http://127.0.0.1:5001`
+(a different default port so it can run alongside the Kuhn interface).
+`--checkpoint` and `--port` work the same way; it defaults to
+`checkpoints/holdem_deep_cfr_seed42/average_policy.pt`. Bet and raise sizes
+are fixed by the fixed-limit rules (2 chips preflop/flop, 4 turn/river) --
+there is no sizing choice for either player, only whether to make that fixed
+bet. Your seat stays fixed across hands; the environment's own button
+rotation (not a manual seat swap) is what alternates you between the button
+and the big blind, which matters because the big blind's post-limp check is
+the only preflop check either player ever sees. The JSON endpoints mirror
+the Kuhn interface's (`/api/state`, `/api/action`, `/api/new-hand`), with
+Hold'em-specific fields for hole cards, community cards, street, and
+showdown hand categories.
+
+## Heads-up fixed-limit Texas Hold'em environment
+
+**Current status, for anyone not reading the full chronological account
+below:** the environment, encoding, and a CPU-scale Deep CFR trainer all
+work and are tested. Training data is heavily skewed toward the river by a
+mechanical property of external sampling (2.0% of samples are preflop
+versus 74.7% river), which was the main obstacle found. Several fixes were
+tried -- more traversals, street-stratified value-fitting, off-policy
+opponent exploration with a variance-reduction correction, Single Deep CFR,
+combinations of these -- and measured honestly, including against an added
+exploitability estimator (not just fixed-opponent payoff), which is what
+finally settled the question. **Only scaling the traversal budget shows
+confident evidence of reducing exploitability**; the cheaper fixes helped
+against specific fixed opponents without reliably making the policy more
+robust. `--workers` parallelizes traversal collection so larger budgets are
+affordable to test. The playable reference checkpoint remains
+`checkpoints/holdem_deep_cfr_seed42/average_policy.pt`; no later checkpoint
+has been established as a clear replacement. See [the full exploitability
+analysis](results/holdem_coverage_scaling_report.md) for the details and
+caveats behind that conclusion.
+
+`src.env.holdem_poker.HoldemPoker` deals two private cards per player from a
+52-card deck and reveals the flop (three cards), turn (one), and river (one)
+after the corresponding betting rounds. The button posts a one-chip small
+blind and acts first preflop; the other player posts a two-chip big blind and
+acts first on later streets. The button alternates on repeated `reset()` calls.
+Bets and raises are two chips preflop and on the flop, and four chips on the
+turn and river. There can be three raises in either early round and four in
+either later round. This follows [Appendix A of the Deep CFR paper](https://arxiv.org/html/1811.00164v3).
+
+An observation contains only that player's two hole cards, currently
+revealed community cards, public history, contributions, pot, and legal
+actions. The opponent's cards and future community cards stay inside the
+environment. `step()` returns net chip rewards, including blinds and bets.
+At showdown the best five-card hand from seven cards wins, with ties splitting
+the pot. The evaluator covers all nine standard hand categories and the
+five-high ace straight. `reset(cards=...)` accepts nine distinct cards in
+player-0, player-1, then board order for deterministic rule checks.
+
+The recorded [10,000-hand random run](results/holdem_random_vs_random_seed42.json)
+terminated every hand with legal actions and zero-sum rewards; seats held the
+button equally often. The hand evaluator's category counts were also checked
+over all 2,598,960 five-card combinations. This milestone establishes the
+game and a simulation baseline. Burn cards and stack/all-in rules are omitted
+from this fixed-limit teaching environment.
+
+## Hold'em training and evaluation
+
+The optional independent validation dependency is in
+`requirements-validation.txt` (`pokerkit==0.7.6`). Install it in the project's
+virtual environment, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m ensurepip --upgrade
+.\.venv\Scripts\python.exe -m pip install -r requirements-validation.txt
+.\.venv\Scripts\python.exe -m src.evaluation.holdem_pokerkit_crosscheck --hands 1000 --seed 42 --output results/holdem_pokerkit_crosscheck_seed42.json
+```
+
+This replays identical deals and actions through PokerKit's fixed-limit
+Hold'em implementation. It checks the actor, legal actions, contributions,
+final chip payouts, and seven-card hand ordering. Sixteen directed hands cover
+both seats, wins, ties, folds, and each street's betting cap. The recorded
+[cross-check](results/holdem_pokerkit_crosscheck_seed42.json)
+passed all 1,000 seeded random hands and the directed hands. PokerKit's street
+caps are configured to match this environment's (3, 4, 5, 5) total bet/raise
+actions; these correspond to the raise rules in [Deep CFR Appendix A](https://arxiv.org/html/1811.00164v3).
+
+`src.rl.holdem_encoding` gives the neural models only the player's two private
+cards, visible community cards, button/seat, public betting history, chip
+amounts, and legal-action mask. It preserves which board cards arrived on the
+flop, turn, and river. Opponent cards and unrevealed board cards cannot enter
+the encoding. The maximum street history is seven actions (a check, bet, four
+raises, and call). Versioned model checkpoints reject incompatible encodings.
+
+To train the first CPU-scale sampled self-play policy:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.training.train_holdem_deep_cfr --iterations 10 --traversals-per-player 10 --value-steps 100 --policy-steps 500 --eval-pairs 100 --output results/holdem_deep_cfr_seed42 --checkpoint-dir checkpoints/holdem_deep_cfr_seed42
+```
+
+The trainer samples a deal and button, explores every action for the traversing
+player, samples opponent actions, trains separate advantage networks, then
+fits a neural average policy. This follows the external-sampling structure of
+the [Deep CFR paper](https://arxiv.org/html/1811.00164v3), at a much smaller
+compute budget. `average_policy.pt` is the playable policy;
+`trainer_latest.pt` saves the advantage networks, compressed reservoirs,
+iteration counts, optimizer states, and random states. The training snapshot
+is written atomically every five iterations by default. `--resume-from`
+continues from that snapshot with the same training settings and a larger
+`--iterations` target. A temporary reservoir random state is used when fitting
+evaluation policies, so evaluation does not alter the continuing run. The
+`.pt` files are ignored by Git; copy them separately to resume on another
+computer.
+
+To evaluate any Hold'em checkpoint on paired deals with the candidate in each
+seat, against random, always-check/call, always-bet/raise, and a hand-aware
+fixed opponent:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.holdem_benchmark checkpoints/holdem_deep_cfr_seed42/average_policy.pt --pairs 1000 --seed 1042 --output results/holdem_deep_cfr_seed42/benchmark_1000_pairs.json
+```
+
+Use `--candidate-baseline random` without a checkpoint to measure the random
+control with the same deal-pair method. The recorded
+[random control](results/holdem_baseline_benchmark_seed1042.json) scored
+-0.13 chips/hand against another random player.
+
+The benchmark reports net chips per hand, separate seat results, action
+frequencies, and an approximate 95% interval based on deal pairs. Exact
+Hold'em exploitability is not computed. On the recorded 10-iteration seed-42
+run, the policy earned **+3.21 chips/hand against random**, **+0.16 against
+check/call**, and **-2.79 against the aggressive baseline** over 2,000 hands
+per opponent. See the [training metrics](results/holdem_deep_cfr_seed42/metrics.json)
+and [larger benchmark](results/holdem_deep_cfr_seed42/benchmark_1000_pairs.json).
+This is an initial trainable baseline, not a competitive Hold'em strategy.
+
+## Multi-seed Hold'em training campaign
+
+The following command trains three seeds to 400 sampled traversals per player,
+saving policies and a resumable training snapshot every 100 traversals. It
+uses 200 deal pairs for checkpoint validation and 1,000 separate deal pairs
+for the selected policy's held-out test. It also benchmarks against the earlier
+seed-42 policy. Run the same command with a larger `--iterations` value to
+continue from each seed's latest snapshot.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.holdem_learning_curve --seeds 42 43 44 --iterations 20 --traversals-per-player 20 --value-steps 100 --policy-steps 500 --checkpoint-every 5 --validation-pairs 200 --test-pairs 1000 --opponent-checkpoint checkpoints/holdem_deep_cfr_seed42/average_policy.pt --output results/holdem_learning_curve_seed42_44 --checkpoint-dir checkpoints/holdem_learning_curve_seed42_44
+```
+
+The recorded [report](results/holdem_learning_curve_seed42_44/report.md),
+[plot](results/holdem_learning_curve_seed42_44/learning_curve.png), and
+[full data](results/holdem_learning_curve_seed42_44/summary.json) include all
+seeds and checkpoints. The selected checkpoints were iterations 5, 10, and 15.
+Their held-out mean was **+2.64 chips/hand vs random**, **-0.33 vs check/call**,
+**-2.74 vs aggressive**, **-1.38 vs hand-aware**, and **-0.84 vs the earlier
+policy**. The earlier policy on the same test deals scored **-3.97 vs
+aggressive** and **-0.95 vs hand-aware**. More sampling improved one matchup
+but did not give consistent strength across opponents. These budgets are tiny
+beside the [Deep CFR paper's large-game experiments](https://arxiv.org/html/1811.00164v3);
+the result diagnoses this CPU-scale implementation and training setup.
+
+## Hold'em training ablation
+
+The trainer now accepts `--negative-regret-fallback uniform|argmax` and
+`--probe-fraction` (default 0.1). The argmax option chooses the highest
+predicted regret when every legal action has a nonpositive prediction, with
+equal-probability tie breaking. Uniform retains the previous behavior and
+remains the default. The probe fraction withholds traversal advantage samples
+from fitting and reports per-seat, per-street squared error, zero-prediction
+error, and best-action agreement at each checkpoint. Training snapshots save
+the probe memory and random state. To resume a snapshot from before this
+change, use `--negative-regret-fallback uniform --probe-fraction 0`.
+
+The [three-seed ablation report](results/holdem_ablation_report.md) compares
+uniform/100, argmax/100, and argmax/500 value-fitting steps at the same
+traversal budget. It also reselects the saved checkpoints with 1,000 new
+validation deal pairs and tests them on another 1,000. More value fitting
+greatly improved held-out advantage prediction, but neither argmax fallback
+nor extra fitting consistently improved all opponents or beat the earlier
+policy head to head. The earlier checkpoint remains the playable reference.
+An exploratory 2,000-step average-policy refit improved imitation on one
+saved strategy reservoir, but its paired benchmark also traded away some
+performance against the aggressive opponent. The report contains those
+results and the fresh test seed.
+
+## Single Deep CFR
+
+`src.agents.sd_cfr_policy`/`src.evaluation.holdem_sd_cfr_campaign` test
+whether the final distillation step -- fitting one neural average policy
+from the whole sampled-strategy reservoir -- was itself the bottleneck.
+Single Deep CFR (Steinberger, 2019) skips that step: it saves every
+iteration's per-seat strategy and, at the start of each hand, samples one of
+them with iteration-weighted probability, using it for the whole hand
+instead of a single distilled network. Three matched seeds trained both
+variants from the same runs and compared them on identical paired deals
+against the distilled policy and the earlier checkpoint. The
+[report](results/holdem_sd_cfr_seed42_44/report.md) found no improvement:
+mean difference from the distilled policy against the earlier checkpoint was
+a negligible +0.056 chips/hand, and Single Deep CFR lost the paired
+comparison with that checkpoint on all three seeds (-1.056, -2.052, -1.421).
+Removing the distillation step did not close the gap, which pointed the
+investigation at training-data coverage instead -- see the next section.
+
+## Hold'em training-data coverage and two interventions
+
+Every ablation variant lost 1-4 chips/hand to a fixed always-bet/raise
+opponent regardless of fallback or value-fitting steps, which pointed at a
+data-coverage problem rather than network capacity. `src.evaluation.holdem_coverage`
+decodes a trainer's saved reservoirs and buckets samples by street and by
+bet/raise count already in the current street, without any new traversals.
+Across the three argmax/500 ablation seeds, preflop -- the one street every
+hand passes through -- supplied only **2.0%** of advantage-network training
+samples, versus **74.7%** for the river. This is a mechanical consequence of
+external sampling with full traverser-action expansion in a four-street
+game: every branch the traverser's own actions open up on an earlier street
+gets fully re-expanded on every later street, so sample counts multiply
+toward the river independent of how informative each street is.
+
+Two interventions were tried at this fixed diagnosis. Scaling the sampled
+traversal budget 10x (same architecture, uniform fallback, 500 value steps,
+20 iterations, 3 seeds) raised mean payoff against random from +0.87 to
++2.00, cut the loss against the aggressive opponent from -4.76 to -2.83, and
+was the first variant in this project whose paired 95% interval against the
+earlier checkpoint straddled zero on all three seeds, rather than losing
+confidently. Hand-aware performance did not improve. This costs roughly 10x
+the traversal wall-clock time.
+
+Separately, `DeepCFRTrainer` now accepts `opponent_exploration` (`--opponent-exploration`
+on the Hold'em trainer and learning-curve CLIs, default `0.0`, exact prior
+on-policy sampling when unset). It mixes `epsilon` of uniform exploration
+into which branch is sampled at opponent-owned nodes during traversal, with
+an importance-sampling correction on the returned value so it stays an
+unbiased external-sampling estimator at every epsilon. Tests confirm it
+measurably raises the share of sampled advantage examples that face 2+
+raises in the current street. At `epsilon=0.3` and the original (non-scaled)
+traversal budget, that shift did not translate into a stronger policy: every
+non-random matchup got slightly worse, most likely because the
+importance-weighted corrections add variance to the traverser's regret
+estimates at a budget too small to absorb it.
+
+A third, cheaper option changes nothing about traversal collection and
+instead changes which already-collected samples the value network trains
+on. `TraversalReservoir.sample()` now accepts a `stratify_key`; the Hold'em
+trainer's `--stratify-advantage-by-street` uses it to draw each value-fitting
+batch with roughly equal representation across the four streets via
+water-filling, at zero extra traversal cost. At the original 20-traversal
+budget it recovered about 40% of 10x scaling's improvement against the
+aggressive opponent (-4.76 to -3.92 chips/hand, versus -4.76 to -2.83 for
+10x scaling), though the effect was seed-dependent and did not reach 10x
+scaling's result of tying the earlier checkpoint. A bigger card/network
+representation remains deferred, since traversal scaling and stratification
+-- both changes with no architecture change -- produced the only results so
+far that closed part of the gap with the earlier checkpoint. Combining
+stratification with a larger traversal budget is untried and the most
+promising next step. See the [full report](results/holdem_coverage_scaling_report.md).
+
+## Measuring exploitability, not just fixed-opponent payoff
+
+Every result above is against a handful of fixed opponents, which cannot
+distinguish "genuinely more robust" from "better against these five
+specific styles." `src.evaluation.holdem_exploitability` adds **Local Best
+Response** (LBR; Lisy & Bowling, 2017): a Monte Carlo lower bound on
+exploitability that determinizes the hidden cards consistent with what a
+responder has actually observed, tries every legal action via rollout
+against the real candidate policy, and greedily picks the best -- no full
+game-tree solve required. `holdem_benchmark`/`holdem_exploitability` also
+gained an "AIVAT-lite" `--control-variate` correction (a cheap deterministic
+showdown-equity baseline, same control-variate math as the training-side
+VR-MCCFR baseline) that narrows CIs by a modest, consistent ~4-5% at no
+extra sampling cost.
+
+At a small pair budget the LBR ranking was too noisy to trust and reshuffled
+between runs. `evaluate()` gained a `--workers` option (deals split across
+independent processes; embarrassingly parallel, no shared state to merge)
+that made a decisive 1000-pair rerun practical. The settled result: **10x
+traversal scaling is the only fix with confident evidence of reducing
+exploitability** -- its confidence interval does not overlap the no-fixes
+baseline's at all. Street-stratified value-fitting and VR-MCCFR-corrected
+exploration both produced real fixed-opponent gains earlier in this report
+that did **not** carry over to a confident exploitability improvement at
+this budget. See [the full exploitability
+analysis](results/holdem_coverage_scaling_report.md#8-exploitability-what-actually-reduces-it-local-best-response).
+
+Since traversal budget is the substantiated lever, `HoldemDeepCFRTrainer`
+now also accepts `workers` (`--workers` on the trainer and learning-curve
+CLIs, default `1` = the unchanged single-process path) to parallelize
+traversal *collection* itself: each worker traverses an independent share
+with its own model-weight snapshot and RNG stream, and the main process
+merges the raw samples into its own reservoirs (which do the real,
+statistically valid reservoir sampling). This is an explicit,
+documented tradeoff -- workers > 1 is seeded but not bitwise-identical to
+`workers=1`, since each worker draws from an independent stream -- kept
+strictly opt-in. Measured speedup is real but sub-linear (process-spawn and
+per-worker PyTorch import overhead cut into the theoretical gain), roughly
+1.2-1.9x at the batch sizes tested here rather than scaling with worker
+count.
 
 References: [PyTorch DQN tutorial](https://docs.pytorch.org/tutorials/intermediate/reinforcement_q_learning)
 for the standard DQN components and

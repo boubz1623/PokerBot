@@ -1,0 +1,47 @@
+{
+  "checkpoint_dir": "checkpoints\\holdem_ablation_argmax500\\seed43",
+  "policy_checkpoint": "checkpoints\\holdem_ablation_argmax500\\seed43\\average_policy_refit2000.pt",
+  "settings": {
+    "seed": 43,
+    "traversals_per_player_per_iteration": 20,
+    "value_steps": 500,
+    "policy_steps": 500,
+    "batch_size": 128,
+    "reservoir_capacity": 100000,
+    "hidden_size": 128,
+    "learning_rate": 0.001,
+    "negative_regret_fallback": "argmax",
+    "probe_fraction": 0.1,
+    "eval_pairs": 200,
+    "checkpoint_every": 5,
+    "validation_seed": 51001,
+    "opponent_checkpoints": [
+      "checkpoints\\holdem_deep_cfr_seed42\\average_policy.pt"
+    ]
+  },
+  "samples": 10000,
+  "by_street": {
+    "0": {
+      "samples": 269,
+      "weighted_mse": 0.08981431047450936,
+      "uniform_prediction_mse": 0.19212096453825311
+    },
+    "1": {
+      "samples": 556,
+      "weighted_mse": 0.03968576453821488,
+      "uniform_prediction_mse": 0.20173794900946268
+    },
+    "2": {
+      "samples": 1798,
+      "weighted_mse": 0.014315441575207201,
+      "uniform_prediction_mse": 0.19845184875258431
+    },
+    "3": {
+      "samples": 7377,
+      "weighted_mse": 0.0072420092053699404,
+      "uniform_prediction_mse": 0.19982084212111023
+    }
+  },
+  "weighted_mse": 0.01239089193166771,
+  "uniform_prediction_mse": 0.19947869848989594
+}

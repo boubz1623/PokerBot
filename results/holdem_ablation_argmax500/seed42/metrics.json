@@ -1,0 +1,240 @@
+{
+  "settings": {
+    "seed": 42,
+    "traversals_per_player_per_iteration": 20,
+    "value_steps": 500,
+    "policy_steps": 500,
+    "batch_size": 128,
+    "reservoir_capacity": 100000,
+    "hidden_size": 128,
+    "learning_rate": 0.001,
+    "negative_regret_fallback": "argmax",
+    "probe_fraction": 0.1,
+    "eval_pairs": 200,
+    "checkpoint_every": 5,
+    "validation_seed": 51001,
+    "opponent_checkpoints": [
+      "checkpoints\\holdem_deep_cfr_seed42\\average_policy.pt"
+    ],
+    "iterations": 20
+  },
+  "training": {
+    "decision_visits": 118709,
+    "advantage_samples": [
+      7876,
+      41811
+    ],
+    "advantage_probe_samples": [
+      890,
+      4665
+    ],
+    "advantage_diagnostics": {
+      "0": {
+        "0": {
+          "samples": 28,
+          "mean_squared_error": 51.861669368687124,
+          "zero_prediction_mse": 69.82153656723953,
+          "best_action_accuracy": 0.39285714285714285
+        },
+        "1": {
+          "samples": 81,
+          "mean_squared_error": 53.3290387493838,
+          "zero_prediction_mse": 162.31626407019007,
+          "best_action_accuracy": 0.6790123456790124
+        },
+        "2": {
+          "samples": 174,
+          "mean_squared_error": 83.58316472767928,
+          "zero_prediction_mse": 282.81025209052353,
+          "best_action_accuracy": 0.7471264367816092
+        },
+        "3": {
+          "samples": 607,
+          "mean_squared_error": 33.57543761982495,
+          "zero_prediction_mse": 477.6229056720875,
+          "best_action_accuracy": 0.8121911037891268
+        }
+      },
+      "1": {
+        "0": {
+          "samples": 84,
+          "mean_squared_error": 78.04470721809636,
+          "zero_prediction_mse": 69.46872546606595,
+          "best_action_accuracy": 0.5119047619047619
+        },
+        "1": {
+          "samples": 213,
+          "mean_squared_error": 114.30049626146774,
+          "zero_prediction_mse": 128.14940654985273,
+          "best_action_accuracy": 0.6056338028169014
+        },
+        "2": {
+          "samples": 877,
+          "mean_squared_error": 129.76172379183987,
+          "zero_prediction_mse": 331.6982645215221,
+          "best_action_accuracy": 0.6875712656784493
+        },
+        "3": {
+          "samples": 3491,
+          "mean_squared_error": 113.54294536692656,
+          "zero_prediction_mse": 719.1706340055122,
+          "best_action_accuracy": 0.759954167860212
+        }
+      }
+    },
+    "strategy_samples": 63467,
+    "traversal_seconds": 43.36256679998405,
+    "value_fitting_seconds": 49.55163709999033,
+    "policy_fitting_seconds": 5.040504400003556
+  },
+  "average_policy_checkpoint": "checkpoints\\holdem_ablation_argmax500\\seed42\\average_policy.pt",
+  "training_state_checkpoint": "checkpoints\\holdem_ablation_argmax500\\seed42\\trainer_latest.pt",
+  "learning_curve": "results\\holdem_ablation_argmax500\\seed42\\learning_curve.json",
+  "benchmark": {
+    "pairs": 200,
+    "seed": 51001,
+    "method": "same private cards and board, candidate swaps seat and button role",
+    "results": {
+      "random": {
+        "hands": 400,
+        "net_chips_per_hand": 1.3375,
+        "approx_95_percent_ci": [
+          0.7007202255443575,
+          1.9742797744556424
+        ],
+        "by_candidate_seat": [
+          2.885,
+          -0.21
+        ],
+        "actions": {
+          "candidate": {
+            "check": 229,
+            "bet": 90,
+            "fold": 162,
+            "call": 144,
+            "raise": 236
+          },
+          "baseline": {
+            "check": 183,
+            "bet": 150,
+            "fold": 193,
+            "call": 170,
+            "raise": 189
+          }
+        }
+      },
+      "call_check": {
+        "hands": 400,
+        "net_chips_per_hand": 0.0725,
+        "approx_95_percent_ci": [
+          -0.8634799250252386,
+          1.0084799250252385
+        ],
+        "by_candidate_seat": [
+          -0.105,
+          0.25
+        ],
+        "actions": {
+          "candidate": {
+            "check": 825,
+            "bet": 412,
+            "fold": 45,
+            "call": 50,
+            "raise": 133
+          },
+          "baseline": {
+            "check": 993,
+            "bet": 0,
+            "fold": 0,
+            "call": 745,
+            "raise": 0
+          }
+        }
+      },
+      "aggressive": {
+        "hands": 400,
+        "net_chips_per_hand": -0.4975,
+        "approx_95_percent_ci": [
+          -3.5168123364227113,
+          2.521812336422711
+        ],
+        "by_candidate_seat": [
+          1.025,
+          -2.02
+        ],
+        "actions": {
+          "candidate": {
+            "check": 70,
+            "bet": 70,
+            "fold": 250,
+            "call": 542,
+            "raise": 895
+          },
+          "baseline": {
+            "check": 0,
+            "bet": 460,
+            "fold": 0,
+            "call": 192,
+            "raise": 1027
+          }
+        }
+      },
+      "hand_aware": {
+        "hands": 400,
+        "net_chips_per_hand": -0.89,
+        "approx_95_percent_ci": [
+          -1.8348009565179249,
+          0.054800956517924826
+        ],
+        "by_candidate_seat": [
+          -1.56,
+          -0.22
+        ],
+        "actions": {
+          "candidate": {
+            "check": 359,
+            "bet": 149,
+            "fold": 85,
+            "call": 105,
+            "raise": 176
+          },
+          "baseline": {
+            "check": 407,
+            "bet": 72,
+            "fold": 200,
+            "call": 240,
+            "raise": 89
+          }
+        }
+      },
+      "checkpoint:holdem_deep_cfr_seed42/average_policy.pt": {
+        "hands": 400,
+        "net_chips_per_hand": -0.26,
+        "approx_95_percent_ci": [
+          -1.8890459763818297,
+          1.3690459763818297
+        ],
+        "by_candidate_seat": [
+          0.375,
+          -0.895
+        ],
+        "actions": {
+          "candidate": {
+            "check": 237,
+            "bet": 84,
+            "fold": 190,
+            "call": 273,
+            "raise": 444
+          },
+          "baseline": {
+            "check": 169,
+            "bet": 309,
+            "fold": 89,
+            "call": 294,
+            "raise": 389
+          }
+        }
+      }
+    }
+  }
+}

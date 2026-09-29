@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from src.rl import encoding, leduc_encoding
+from src.rl import encoding, leduc_encoding, holdem_encoding
 
 
 @dataclass(frozen=True)
@@ -17,7 +17,7 @@ class AdvantageConfig:
     learning_rate: float = 0.001
 
     def __post_init__(self):
-        if self.game not in ("kuhn", "leduc") or self.hidden_size < 1 or self.learning_rate <= 0:
+        if self.game not in ("kuhn", "leduc", "holdem") or self.hidden_size < 1 or self.learning_rate <= 0:
             raise ValueError("Invalid advantage network configuration")
 
 
@@ -35,7 +35,8 @@ class AdvantageNetwork(nn.Module):
 class AdvantageModel:
     def __init__(self, config: AdvantageConfig, seed: int = 0):
         self.config = config
-        self.encoding = encoding if config.game == "kuhn" else leduc_encoding
+        self.encoding = {"kuhn": encoding, "leduc": leduc_encoding,
+                         "holdem": holdem_encoding}[config.game]
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(seed)
             self.network = AdvantageNetwork(self.encoding.STATE_SIZE,

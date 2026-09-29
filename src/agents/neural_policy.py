@@ -12,7 +12,7 @@ from torch.nn import functional as F
 
 from src.env.kuhn_poker import Action, Observation
 from src.rl.encoding import ACTION_SIZE, ENCODING_VERSION, STATE_SIZE, encode, legal_mask
-from src.rl import leduc_encoding
+from src.rl import leduc_encoding, holdem_encoding
 
 
 @dataclass(frozen=True)
@@ -24,8 +24,8 @@ class PolicyConfig:
     def __post_init__(self):
         if self.hidden_size < 1 or self.learning_rate <= 0:
             raise ValueError("Invalid policy network configuration")
-        if self.game not in ("kuhn", "leduc"):
-            raise ValueError("game must be kuhn or leduc")
+        if self.game not in ("kuhn", "leduc", "holdem"):
+            raise ValueError("game must be kuhn, leduc, or holdem")
 
 
 class PolicyNetwork(nn.Module):
@@ -46,9 +46,10 @@ class NeuralPolicy:
     def __init__(self, config: PolicyConfig | None = None, seed: int = 0):
         self.config = config or PolicyConfig()
         self._rng = random.Random(seed)
-        self.encoding = leduc_encoding if self.config.game == "leduc" else None
-        state_size = leduc_encoding.STATE_SIZE if self.encoding else STATE_SIZE
-        action_size = leduc_encoding.ACTION_SIZE if self.encoding else ACTION_SIZE
+        self.encoding = {"kuhn": None, "leduc": leduc_encoding,
+                         "holdem": holdem_encoding}[self.config.game]
+        state_size = self.encoding.STATE_SIZE if self.encoding else STATE_SIZE
+        action_size = self.encoding.ACTION_SIZE if self.encoding else ACTION_SIZE
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(seed)
             self.network = PolicyNetwork(self.config.hidden_size, state_size, action_size)
@@ -114,7 +115,7 @@ class NeuralPolicy:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"format_version": 1,
-                    "encoding_version": (leduc_encoding.ENCODING_VERSION if self.encoding
+                    "encoding_version": (self.encoding.ENCODING_VERSION if self.encoding
                                          else ENCODING_VERSION),
                     "config": asdict(self.config), "hands": hands,
                     "network": self.network.state_dict(),
@@ -124,8 +125,9 @@ class NeuralPolicy:
     def load(cls, path: str | Path, seed: int = 0) -> "NeuralPolicy":
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         config = PolicyConfig(**checkpoint["config"])
-        expected_encoding = (leduc_encoding.ENCODING_VERSION if config.game == "leduc"
-                             else ENCODING_VERSION)
+        expected_encoding = {"kuhn": ENCODING_VERSION,
+                             "leduc": leduc_encoding.ENCODING_VERSION,
+                             "holdem": holdem_encoding.ENCODING_VERSION}[config.game]
         if checkpoint["format_version"] != 1 or checkpoint["encoding_version"] != expected_encoding:
             raise ValueError("Unsupported policy checkpoint")
         agent = cls(config, seed)

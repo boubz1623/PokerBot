@@ -9,7 +9,7 @@ from src.agents.neural_policy import NeuralPolicy
 from src.evaluation.mccfr_learning_curve import learning_curve
 from src.rl.traversal_buffer import TraversalReservoir
 from src.training.train_advantage_probe import train_probe
-from src.training.train_mccfr import ExternalSamplingMCCFR
+from src.training.train_mccfr import ExternalSamplingMCCFR, TraversalSample
 
 
 class AdvantageProbeTests(unittest.TestCase):
@@ -60,6 +60,51 @@ class AdvantageProbeTests(unittest.TestCase):
         original = memory.items[0].state.copy()
         state[0].fill(-1)
         self.assertTrue(np.array_equal(memory.items[0].state, original))
+
+    def _push_group(self, memory, group, count):
+        mask = np.array([True, True, False, False])
+        targets = np.zeros(4, dtype=np.float32)
+        for index in range(count):
+            state = np.zeros(9, dtype=np.float32)
+            state[0] = group
+            memory.push(TraversalSample("advantage", "kuhn", 1, 0,
+                                        (group, index), state, mask, targets))
+
+    def test_stratified_sampling_balances_uneven_groups(self):
+        # A group key derived from stored state content (here just state[0])
+        # lets the test recover, from sample()'s returned states array alone,
+        # which group each drawn row came from.
+        memory = TraversalReservoir(1000, seed=5)
+        self._push_group(memory, group=0, count=200)
+        self._push_group(memory, group=1, count=20)
+        states, _, _, _ = memory.sample(
+            40, with_iterations=True, stratify_key=lambda sample: int(sample.state[0]))
+        groups, counts = np.unique(states[:, 0], return_counts=True)
+        self.assertEqual(dict(zip(groups.astype(int).tolist(), counts.tolist())),
+                         {0: 20, 1: 20})
+
+    def test_stratified_sampling_takes_every_item_from_undersized_group(self):
+        memory = TraversalReservoir(1000, seed=6)
+        self._push_group(memory, group=0, count=100)
+        self._push_group(memory, group=1, count=5)
+        self._push_group(memory, group=2, count=100)
+        states, _, _, _ = memory.sample(
+            30, with_iterations=True, stratify_key=lambda sample: int(sample.state[0]))
+        groups, counts = np.unique(states[:, 0], return_counts=True)
+        result = dict(zip(groups.astype(int).tolist(), counts.tolist()))
+        self.assertEqual(result[1], 5)  # every item from the undersized group
+        self.assertEqual(result[0] + result[2], 25)  # shortfall redistributed
+        self.assertLessEqual(abs(result[0] - result[2]), 1)
+
+    def test_stratified_sampling_without_key_matches_uniform_sampling(self):
+        # No stratify_key must take the exact original code path.
+        memory = TraversalReservoir(1000, seed=7)
+        self._push_group(memory, group=0, count=50)
+        rng_state = memory._rng.getstate()
+        expected = memory._rng.sample(memory.items, 10)
+        memory._rng.setstate(rng_state)
+        states, _, _, _ = memory.sample(10, with_iterations=True)
+        np.testing.assert_array_equal(states, np.stack([item.state for item in expected]))
 
     def test_advantage_model_fits_masked_targets_and_roundtrips(self):
         model = AdvantageModel(AdvantageConfig(game="kuhn", hidden_size=16), seed=2)

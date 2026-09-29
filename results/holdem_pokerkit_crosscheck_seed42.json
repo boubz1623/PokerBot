@@ -1,0 +1,13 @@
+{
+  "random_hands": 1000,
+  "directed_hands": 16,
+  "seat_swaps": true,
+  "checked": [
+    "actors",
+    "legal_actions",
+    "contributions",
+    "terminal_payouts",
+    "showdown_hand_order"
+  ],
+  "reference": "PokerKit 0.7.6 FixedLimitTexasHoldem"
+}

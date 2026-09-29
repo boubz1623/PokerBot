@@ -1,10 +1,45 @@
 """Reservoir memory for external-sampling CFR training examples."""
 
 import random
+from typing import Callable, Hashable
 
 import numpy as np
 
 from src.training.train_mccfr import TraversalSample
+
+
+def _stratified_batch(rng: random.Random, items: list[TraversalSample],
+                      batch_size: int,
+                      key: Callable[[TraversalSample], Hashable]) -> list[TraversalSample]:
+    """Draw `batch_size` items without replacement, split as evenly as
+    possible across the groups `key` assigns items to.
+
+    Undersized groups contribute every item they have; the shortfall is
+    redistributed (via water-filling) across the remaining groups so the
+    returned batch always has exactly `batch_size` items.
+    """
+    buckets: dict[Hashable, list[TraversalSample]] = {}
+    for item in items:
+        buckets.setdefault(key(item), []).append(item)
+    remaining_keys = sorted(buckets, key=str)
+    remaining_batch = batch_size
+    batch: list[TraversalSample] = []
+    targets: dict[Hashable, int] = {}
+    while remaining_keys:
+        base, extra = divmod(remaining_batch, len(remaining_keys))
+        targets = {bucket_key: base + (1 if index < extra else 0)
+                  for index, bucket_key in enumerate(remaining_keys)}
+        saturated = [bucket_key for bucket_key in remaining_keys
+                    if len(buckets[bucket_key]) <= targets[bucket_key]]
+        if not saturated:
+            break
+        for bucket_key in saturated:
+            batch.extend(buckets[bucket_key])
+            remaining_batch -= len(buckets[bucket_key])
+            remaining_keys.remove(bucket_key)
+    for bucket_key in remaining_keys:
+        batch.extend(rng.sample(buckets[bucket_key], targets[bucket_key]))
+    return batch
 
 
 class TraversalReservoir:
@@ -42,10 +77,12 @@ class TraversalReservoir:
             if index < self.capacity:
                 self.items[index] = stored
 
-    def sample(self, batch_size: int, *, with_iterations: bool = False):
+    def sample(self, batch_size: int, *, with_iterations: bool = False,
+              stratify_key: Callable[[TraversalSample], Hashable] | None = None):
         if not 1 <= batch_size <= len(self.items):
             raise ValueError("Invalid batch size")
-        batch = self._rng.sample(self.items, batch_size)
+        batch = (self._rng.sample(self.items, batch_size) if stratify_key is None else
+                 _stratified_batch(self._rng, self.items, batch_size, stratify_key))
         result = (np.stack([item.state for item in batch]),
                   np.stack([item.legal_mask for item in batch]),
                   np.stack([item.targets for item in batch]))

@@ -1,0 +1,24 @@
+.holdem-table { min-height: 460px; }
+.hole-cards { display: flex; gap: 10px; }
+.hole-cards .card { height: 74px; width: 52px; font-size: 1.7rem; }
+.card .suit { display: block; font-size: 1.1rem; line-height: 1; margin-top: 2px; }
+.card.suit-h, .card.suit-d { color: #c85c4a; }
+.card.suit-c, .card.suit-s { color: #2c3f38; }
+.card-back .suit { display: none; }
+.board-area { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 8px 0; }
+.community-cards { display: flex; gap: 8px; min-height: 83px; align-items: center; }
+.community-cards .card-placeholder { height: 60px; width: 44px; border: 2px dashed #3f7964; border-radius: 7px; }
+.player-label { position: relative; }
+.player-label span:last-child { color: #f2d990; font-weight: 600; }
+.history .street-group { margin-bottom: 10px; }
+.history .street-group h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: #bda76c; margin: 0 0 4px; }
+.history ol { margin: 0; padding-left: 20px; color: #c2d4c9; line-height: 1.75; }
+.ai-move { min-height: 1.3em; margin: 0 0 10px; font-weight: 700; color: #f2d990; }
+.ai-move:empty { display: none; }
+details.rules { margin-top: 26px; color: #a8b9b1; font-size: .88rem; }
+details.rules summary { cursor: pointer; color: #f3f1e8; font-weight: 700; font-size: 1rem; }
+details.rules p { max-width: 850px; line-height: 1.55; margin: 10px 0 0; }
+@media (max-width: 670px) {
+  .holdem-table { min-height: 440px; }
+  .hole-cards .card { height: 62px; width: 44px; font-size: 1.4rem; }
+}

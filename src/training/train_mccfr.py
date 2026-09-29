@@ -23,7 +23,7 @@ from src.evaluation.kuhn_exact import DEALS as KUHN_DEALS
 from src.evaluation.leduc_exact import DEALS as LEDUC_DEALS, best_response
 from src.evaluation.equilibrium_benchmark import worst_case_against_policy
 from src.training.train_leduc_cfr import LeducCFRTrainer
-from src.rl import encoding, leduc_encoding
+from src.rl import encoding, leduc_encoding, holdem_encoding
 
 
 @dataclass(frozen=True)
@@ -41,7 +41,8 @@ class TraversalSample:
 
 
 def make_traversal_sample(kind, game, iteration, observation, key, actions, values):
-    encoder = encoding if game == "kuhn" else leduc_encoding
+    encoder = {"kuhn": encoding, "leduc": leduc_encoding,
+               "holdem": holdem_encoding}[game]
     targets = np.zeros(encoder.ACTION_SIZE, dtype=np.float32)
     for action, value in zip(actions, values):
         targets[int(action)] = value

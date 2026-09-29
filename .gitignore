@@ -2,4 +2,9 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+.cache/
 checkpoints/**/*.pt
+# Matplotlib font-cache side effect of redirecting MPLCONFIGDIR into a run's
+# own output directory (see holdem_learning_curve._plot_curve) -- local
+# cache, not a result.
+**/.matplotlib/

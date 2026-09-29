@@ -1,0 +1,35 @@
+{
+  "games": 10000,
+  "seed": 42,
+  "button_counts": {
+    "0": 5000,
+    "1": 5000
+  },
+  "average_net_chips": [
+    0.064,
+    -0.064
+  ],
+  "terminal_counts": {
+    "fold": 8946,
+    "showdown": 1054
+  },
+  "action_counts_by_seat": [
+    {
+      "fold": 4474,
+      "raise": 5219,
+      "call": 4471,
+      "check": 4048,
+      "bet": 3153
+    },
+    {
+      "call": 4500,
+      "raise": 5201,
+      "fold": 4472,
+      "check": 4010,
+      "bet": 3099
+    }
+  ],
+  "average_actions_per_hand": 4.2647,
+  "max_actions_per_hand": 17,
+  "zero_sum_checks_passed": 10000
+}

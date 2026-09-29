@@ -37,6 +37,14 @@ class DeepCFRTrainer:
             raise ValueError("Invalid Deep CFR game or memory capacity")
         torch.set_num_threads(1)
         self.game, self.seed = game, seed
+        # Opponent-node sampling stays exactly on-policy unless a subclass
+        # (currently only Hold'em) opts into off-policy exploration below.
+        self.opponent_exploration = 0.0
+        # VR-MCCFR-style control-variate baseline for that off-policy
+        # correction (Schmid et al. 2019); 0.0 keeps the plain importance-
+        # weighted estimator used when opponent_exploration was first added.
+        self.baseline_learning_rate = 0.0
+        self._value_baseline: dict[tuple, float] = {}
         self.encoding = encoding if game == "kuhn" else leduc_encoding
         self.environment = KuhnPoker if game == "kuhn" else LeducPoker
         self.deals = KUHN_DEALS if game == "kuhn" else LEDUC_DEALS
@@ -66,12 +74,30 @@ class DeepCFRTrainer:
 
     def strategy(self, observation) -> tuple[float, ...]:
         key = self._key(observation)
+        if self.game == "holdem":
+            state = self.encoding.encode(observation)[None, :]
+            values = self.models[observation.player].predict_batch(state)[0]
+            regrets = [float(values[int(action)]) for action in observation.legal_actions]
+            return self._regret_strategy(regrets)
         if key not in self._policy_cache:
             state = self.encoding.encode(observation)[None, :]
             values = self.models[observation.player].predict_batch(state)[0]
             regrets = [float(values[int(action)]) for action in observation.legal_actions]
             self._policy_cache[key] = ExternalSamplingMCCFR.regret_match(regrets)
         return self._policy_cache[key]
+
+    def _regret_strategy(self, regrets: list[float]) -> tuple[float, ...]:
+        if (self.game == "holdem" and
+                self.negative_regret_fallback == "argmax" and
+                max(regrets) <= 0):
+            best = max(regrets)
+            winners = [value == best for value in regrets]
+            count = sum(winners)
+            return tuple(1.0 / count if winner else 0.0 for winner in winners)
+        return ExternalSamplingMCCFR.regret_match(regrets)
+
+    def _store_advantage(self, sample):
+        self.advantages[sample.seat].push(sample)
 
     def _sample_action(self, probabilities):
         threshold = self._rng.random()
@@ -82,6 +108,26 @@ class DeepCFRTrainer:
                 return index
         return len(probabilities) - 1
 
+    def _baseline_key(self, traverser, observation, action) -> tuple:
+        # Deliberately coarse -- (traverser, betting round, action) -- rather
+        # than the full information-set key: Hold'em's key space is far too
+        # sparse (near-unique per hand) for a per-information-set running
+        # average to ever accumulate repeat visits. This still satisfies the
+        # control-variate identity below for any baseline choice; a coarser
+        # baseline only reduces variance less than a finer one would, it
+        # does not introduce bias.
+        return (traverser, getattr(observation, "round", 0), int(action))
+
+    def _baseline(self, traverser, observation, actions) -> list[float]:
+        return [self._value_baseline.get(self._baseline_key(traverser, observation, action), 0.0)
+                for action in actions]
+
+    def _update_baseline(self, traverser, observation, action, value: float) -> None:
+        baseline_key = self._baseline_key(traverser, observation, action)
+        previous = self._value_baseline.get(baseline_key, 0.0)
+        self._value_baseline[baseline_key] = (
+            previous + self.baseline_learning_rate * (value - previous))
+
     def _visit(self, env, traverser: int, iteration: int) -> float:
         if env.terminal:
             return float(env.rewards[traverser])
@@ -89,7 +135,8 @@ class DeepCFRTrainer:
         seat = env.current_player
         observation = env.observe(seat)
         key = self._key(observation)
-        self.seen_keys.add(key)
+        if self.game != "holdem":
+            self.seen_keys.add(key)
         actions = observation.legal_actions
         probabilities = self.strategy(observation)
         if seat == traverser:
@@ -100,15 +147,45 @@ class DeepCFRTrainer:
                 values.append(self._visit(child, traverser, iteration))
             expected = sum(p * value for p, value in zip(probabilities, values))
             advantages = [value - expected for value in values]
-            self.advantages[seat].push(make_traversal_sample(
+            self._store_advantage(make_traversal_sample(
                 "advantage", self.game, iteration, observation, key,
                 actions, advantages))
             return expected
         self.strategy_memory.push(make_traversal_sample(
             "strategy", self.game, iteration, observation, key,
             actions, probabilities))
-        env.step(actions[self._sample_action(probabilities)])
-        return self._visit(env, traverser, iteration)
+        if self.opponent_exploration <= 0:
+            env.step(actions[self._sample_action(probabilities)])
+            return self._visit(env, traverser, iteration)
+        # Off-policy opponent sampling: mix in uniform exploration so lines the
+        # current (often early, near-uniform) strategy rarely reaches -- such
+        # as facing several raises in a row -- still generate traverser
+        # training data. The recorded strategy-memory target above stays the
+        # true on-policy probabilities; only the sampled branch and its
+        # returned value are corrected by importance weighting, so this stays
+        # an unbiased external-sampling estimator at every epsilon.
+        sampling_probabilities = tuple(
+            (1 - self.opponent_exploration) * probability +
+            self.opponent_exploration / len(probabilities)
+            for probability in probabilities)
+        chosen = self._sample_action(sampling_probabilities)
+        env.step(actions[chosen])
+        value = self._visit(env, traverser, iteration)
+        if self.baseline_learning_rate <= 0:
+            return value * probabilities[chosen] / sampling_probabilities[chosen]
+        # VR-MCCFR-style control-variate correction (Schmid et al. 2019):
+        # subtract a baseline from the sampled value before importance
+        # weighting, then add back its exact on-policy expectation. Unbiased
+        # for any baseline (the baseline-dependent terms cancel in
+        # expectation over the sampling distribution); a baseline correlated
+        # with the true value just lowers variance versus the plain b=0
+        # estimator above.
+        baseline = self._baseline(traverser, observation, actions)
+        correction = (probabilities[chosen] * (value - baseline[chosen]) /
+                     sampling_probabilities[chosen])
+        estimate = sum(p * b for p, b in zip(probabilities, baseline)) + correction
+        self._update_baseline(traverser, observation, actions[chosen], value)
+        return estimate
 
     def step(self, *, traversals_per_player: int, value_steps: int,
              batch_size: int):
