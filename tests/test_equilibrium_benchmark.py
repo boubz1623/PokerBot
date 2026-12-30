@@ -1,9 +1,6 @@
 from fractions import Fraction
-from pathlib import Path
-import tempfile
 import unittest
 
-from src.agents.dqn_agent import DQNAgent
 from src.agents.equilibrium_agent import EquilibriumAgent
 from src.env.kuhn_poker import Action, Card, KuhnPoker
 from src.evaluation.equilibrium_benchmark import (
@@ -39,14 +36,11 @@ class EquilibriumBenchmarkTests(unittest.TestCase):
             self.assertEqual(worst_case_against_equilibrium(reference)["fractions"],
                              ["-1/18", "1/18"])
 
-    def test_checkpoint_comparison_is_exact_and_reproducible(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "agent.pt"
-            DQNAgent(seed=7).save(path)
-            reports = [benchmark({"agent": path}) for _ in range(2)]
-            self.assertEqual(reports[0], reports[1])
-            self.assertEqual(reports[0]["reference_value_for_seat_0"]["fraction"], "-1/18")
-            self.assertEqual(len(reports[0]["reference_strategy"]), 12)
+    def test_reference_verification_is_exact_and_reproducible(self):
+        reports = [benchmark() for _ in range(2)]
+        self.assertEqual(reports[0], reports[1])
+        self.assertEqual(reports[0]["reference_value_for_seat_0"]["fraction"], "-1/18")
+        self.assertEqual(len(reports[0]["reference_strategy"]), 12)
 
 
 if __name__ == "__main__":

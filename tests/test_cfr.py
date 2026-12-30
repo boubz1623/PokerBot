@@ -53,7 +53,7 @@ class CFRTests(unittest.TestCase):
     def test_training_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            report = train(10, 5, root / "results", root / "checkpoints", None)
+            report = train(10, 5, root / "results", root / "checkpoints")
             self.assertEqual([row["iterations"] for row in report["metrics"]], [0, 5, 10])
             self.assertTrue((root / "results/metrics.json").is_file())
             self.assertTrue((root / "results/exploitability.png").is_file())

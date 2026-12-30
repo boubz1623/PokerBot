@@ -1,4 +1,4 @@
-"""Exact source-grounded equilibrium benchmark for saved Kuhn agents."""
+"""Exact mixed-policy Kuhn evaluation and published-equilibrium verification."""
 
 import argparse
 from fractions import Fraction
@@ -6,9 +6,6 @@ from itertools import product
 import json
 from pathlib import Path
 
-import torch
-
-from src.agents.dqn_agent import DQNAgent
 from src.agents.equilibrium_agent import EquilibriumAgent
 from src.env.kuhn_poker import Action, Card, KuhnPoker, LEGAL_ACTIONS
 from src.evaluation.kuhn_exact import DEALS, HISTORIES_BY_SEAT
@@ -128,7 +125,8 @@ def reference_table(reference: EquilibriumAgent) -> list[dict]:
     return rows
 
 
-def benchmark(checkpoints: dict[str, Path], gamma: Fraction = Fraction(1, 2)) -> dict:
+def benchmark(gamma: Fraction = Fraction(1, 2)) -> dict:
+    """Verify the published equilibrium's game value and pure best responses."""
     reference = EquilibriumAgent(gamma)
     reference_value = exact_expected_payoff(reference, reference)
     worst = worst_case_against_equilibrium(reference)
@@ -142,33 +140,20 @@ def benchmark(checkpoints: dict[str, Path], gamma: Fraction = Fraction(1, 2)) ->
         "reference_value_for_seat_0": {"fraction": str(reference_value),
                                        "decimal": float(reference_value)},
         "reference_worst_case": worst,
-        "checkpoints": {name: {"path": str(path),
-                               "vs_equilibrium": exact_against_equilibrium(
-                                   DQNAgent.load(path), reference)}
-                        for name, path in checkpoints.items()},
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--initial", type=Path,
-                        default=Path("checkpoints/dqn_seed42/agent_30000.pt"))
-    parser.add_argument("--selected", type=Path,
-                        default=Path("checkpoints/self_play_seed43/agent_10000.pt"))
-    parser.add_argument("--final", type=Path,
-                        default=Path("checkpoints/self_play_seed43/agent_30000.pt"))
     parser.add_argument("--gamma", type=Fraction, default=Fraction(1, 2))
-    parser.add_argument("--output", type=Path,
-                        default=Path("results/self_play_seed43/equilibrium_benchmark.json"))
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    torch.set_num_threads(1)
-    report = benchmark({"initial": args.initial, "selected": args.selected,
-                        "final": args.final}, gamma=args.gamma)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    report = benchmark(gamma=args.gamma)
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"reference_value": report["reference_value_for_seat_0"],
-                      "reference_worst_case": report["reference_worst_case"],
-                      "checkpoints": report["checkpoints"]}, indent=2))
+                      "reference_worst_case": report["reference_worst_case"]}, indent=2))
 
 
 if __name__ == "__main__":

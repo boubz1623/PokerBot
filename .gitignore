@@ -8,3 +8,5 @@ checkpoints/**/*.pt
 # own output directory (see holdem_learning_curve._plot_curve) -- local
 # cache, not a result.
 **/.matplotlib/
+# PyTorch compile cache created in the working directory
+torchinductor_*/
